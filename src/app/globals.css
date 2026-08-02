@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens — see DESIGN.md §2, §3, §5, §6.
+   Tailwind v4 is CSS-first: these @theme entries generate the utilities
+   (bg-canvas, text-ink, font-display, rounded-card, …). Do not add a
+   tailwind.config.ts for theme values.
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* §2 Colour */
+  --color-canvas: #fdf7f4;
+  --color-band: #f7ede8;
+  --color-card: #ffffff;
+  --color-ink: #1e1512;
+  --color-cocoa: #5c4b42;
+  --color-mocha: #7a6250;
+  --color-caramel-tint: #f2dcc0;
+  --color-caramel: #c08b4e;
+  --color-hairline: rgba(120, 90, 70, 0.12);
+
+  /* §3 Typography */
+  --font-display: var(--font-outfit), ui-sans-serif, sans-serif;
+  --font-body: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-editorial: var(--font-instrument-serif), serif;
+
+  --text-display: clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-section: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.01em;
+
+  --text-card-title: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-card-title--line-height: 1.25;
+
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.4;
+  --text-meta--letter-spacing: 0.08em;
+
+  /* §5 Layout */
+  --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
+  --spacing-section: clamp(3.5rem, 8vw, 7rem);
+  --container-page: 1400px;
+
+  --radius-card: 1.5rem;
+  --radius-field: 0.75rem;
+
+  /* §2 Shadows — tinted to the canvas hue, never neutral, never a glow */
+  --shadow-card: 0 18px 40px -24px rgba(94, 62, 42, 0.28);
+  --shadow-lift: 0 26px 54px -26px rgba(94, 62, 42, 0.36);
+  --shadow-bar: 0 20px 46px -20px rgba(94, 62, 42, 0.32);
+
+  /* §6 Motion — spring stiffness 100 / damping 20 */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* an anchored heading must clear the sticky header */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* §7 — a single accent, used for every focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-caramel);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-caramel-tint);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* §5 — one container, one gutter, everywhere */
+  .container-page {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  /* §6 — staggered cascade reveal. --reveal-index drives the delay.
+     Gated on .js-reveal (set synchronously in <head>) so that if scripting is
+     off, or the bundle never arrives, content renders visible instead of
+     stranded at opacity 0. */
+  .js-reveal .reveal {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 520ms var(--ease-spring),
+      transform 520ms var(--ease-spring);
+    transition-delay: calc(var(--reveal-index, 0) * 70ms);
+  }
+
+  .js-reveal .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* §6 — the one perpetual micro-loop on the page */
+  .hero-drift {
+    animation: hero-drift 8s ease-in-out infinite;
+  }
+
+  @keyframes hero-drift {
+    0%,
+    100% {
+      transform: translate3d(0, -6px, 0);
+    }
+    50% {
+      transform: translate3d(0, 6px, 0);
+    }
+  }
+
+  /* §4 — skeleton shimmer, never a spinner */
+  .skeleton {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-band) 0%,
+      var(--color-caramel-tint) 50%,
+      var(--color-band) 100%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-sweep 1.6s ease-in-out infinite;
+  }
+
+  @keyframes skeleton-sweep {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* §6 — reduced motion resolves everything to its final state */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-drift,
+  .skeleton {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

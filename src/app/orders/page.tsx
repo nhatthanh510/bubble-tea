@@ -1,0 +1,184 @@
+import type { Metadata } from "next";
+import { Phone, ShoppingBag } from "lucide-react";
+import { AnchorButton } from "@/components/ui/button";
+import { IconMedallion } from "@/components/icon";
+import { Reveal } from "@/components/reveal";
+import { SectionHeading } from "@/components/section-heading";
+import { contact, openingHours } from "@/content/site";
+import {
+  callAhead,
+  freshnessPromise,
+  ordersHero,
+  uberEatsSteps,
+} from "@/content/ordering";
+import { CounterScene } from "@/lib/artwork";
+
+export const metadata: Metadata = {
+  title: "How to Order",
+  description:
+    "Order Boba House through Uber Eats for delivery or pickup, or call the shop during trading hours.",
+};
+
+export default function OrdersPage() {
+  return (
+    <>
+      <Hero />
+      <OrderRoutes />
+      <FreshnessPromise />
+    </>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="bg-canvas py-(--spacing-section)">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
+        <div>
+          <Reveal>
+            <h1 className="text-display font-bold text-ink">
+              {ordersHero.headline}{" "}
+              <span className="text-caramel">{ordersHero.headlineAccent}</span>
+            </h1>
+          </Reveal>
+          <Reveal index={1}>
+            <p className="mt-6 max-w-[54ch] text-[1.0625rem] leading-[1.65] text-cocoa">
+              {ordersHero.body}
+            </p>
+          </Reveal>
+        </div>
+
+        <Reveal index={2} className="lg:justify-self-end">
+          <CounterScene className="aspect-[4/3] max-h-80 w-full rounded-card shadow-[var(--shadow-lift)]" />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function OrderRoutes() {
+  return (
+    <section aria-label="Ways to order" className="bg-band py-(--spacing-section)">
+      <div className="container-page grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <Reveal className="rounded-card border border-hairline bg-card p-8 shadow-[var(--shadow-card)] sm:p-10">
+          <p className="text-meta font-medium text-mocha uppercase">
+            {uberEatsSteps.eyebrow}
+          </p>
+          <h2 className="mt-3 text-section font-semibold text-ink">
+            {uberEatsSteps.heading}
+          </h2>
+
+          <ol className="mt-8 flex flex-col gap-7">
+            {uberEatsSteps.steps.map((step, index) => (
+              <li key={step.title} className="flex gap-4">
+                <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-caramel-tint font-mono text-[0.875rem] font-medium text-mocha">
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 className="font-medium text-ink">{step.title}</h3>
+                  <p className="mt-1 max-w-[58ch] leading-relaxed text-cocoa">
+                    {step.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <AnchorButton
+            href={contact.uberEatsHref}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-9"
+          >
+            <ShoppingBag aria-hidden="true" className="size-4" strokeWidth={1.75} />
+            {uberEatsSteps.ctaLabel}
+          </AnchorButton>
+        </Reveal>
+
+        <div className="flex flex-col gap-6">
+          <Reveal
+            index={1}
+            className="rounded-card border border-hairline bg-card p-8 shadow-[var(--shadow-card)]"
+          >
+            <h2 className="text-card-title font-semibold text-ink">Store Hours</h2>
+            <dl className="mt-5 flex flex-col gap-3">
+              {openingHours.map((entry) => (
+                <div
+                  key={entry.days}
+                  className="flex items-baseline justify-between gap-4 border-t border-hairline pt-3 first:border-t-0 first:pt-0"
+                >
+                  <dt className="text-[0.9375rem] text-cocoa">{entry.days}</dt>
+                  <dd className="font-mono text-[0.9375rem] tabular-nums text-ink">
+                    {entry.hours}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+
+          <Reveal
+            index={2}
+            className="rounded-card border border-hairline bg-card p-8 shadow-[var(--shadow-card)]"
+          >
+            <h2 className="text-card-title font-semibold text-ink">
+              {callAhead.heading}
+            </h2>
+            <p className="mt-3 leading-relaxed text-cocoa">{callAhead.body}</p>
+            <AnchorButton
+              href={contact.phoneHref}
+              variant="mocha"
+              className="mt-6 w-full"
+            >
+              <Phone aria-hidden="true" className="size-4" strokeWidth={1.75} />
+              {callAhead.ctaLabel}
+            </AnchorButton>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* DESIGN.md §8 #2 — Stitch drew this as three equal columns; rendered as the
+   same offset divider row used on the landing page. */
+function FreshnessPromise() {
+  const offsets = ["lg:mt-0", "lg:mt-12", "lg:mt-24"];
+
+  return (
+    <section
+      aria-labelledby="freshness-heading"
+      className="bg-canvas py-(--spacing-section)"
+    >
+      <div className="container-page">
+        <SectionHeading
+          id="freshness-heading"
+          title={freshnessPromise.heading}
+          subtitle={freshnessPromise.subheading}
+        />
+
+        <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          {freshnessPromise.items.map((entry, index) => (
+            <Reveal
+              key={entry.title}
+              index={index}
+              className={[
+                "border-t border-hairline pt-8",
+                offsets[index],
+                index === 2 ? "md:col-span-2 lg:col-span-1" : undefined,
+              ]
+                .filter(Boolean)
+                .join(" ")}
+            >
+              <IconMedallion name={entry.icon} />
+              <h3 className="mt-5 text-card-title font-semibold text-ink">
+                {entry.title}
+              </h3>
+              <p className="mt-3 max-w-[46ch] leading-[1.65] text-cocoa">
+                {entry.body}
+              </p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
