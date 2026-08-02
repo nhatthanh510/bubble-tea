@@ -124,10 +124,7 @@ export function MenuBrowser() {
                         className="aspect-[4/3] w-full bg-band object-cover"
                       />
                       <div className="p-6">
-                        <span className="rounded-full bg-caramel-tint px-2.5 py-1 text-[0.875rem] font-medium text-mocha">
-                          {entry.badge}
-                        </span>
-                        <h3 className="mt-3 text-card-title font-semibold text-ink">
+                        <h3 className="text-card-title font-semibold text-ink">
                           {entry.name}
                         </h3>
                         <p className="mt-2 text-[0.9375rem] leading-relaxed text-cocoa">

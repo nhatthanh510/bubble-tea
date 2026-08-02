@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="border-t border-hairline bg-band">
       {/* Bottom padding clears the sticky order bar so it never covers a link. */}
       <div className="container-page py-14 pb-32 sm:pb-36">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
           <div>
             <p className="font-display text-2xl font-semibold text-ink">
               {site.name}
@@ -23,8 +23,10 @@ export function SiteFooter() {
             </a>
           </div>
 
+          {/* Icon-only here — the Visit card already carries the labelled
+              versions, so the footer just needs the shortcuts. */}
           <nav aria-label="Boba House elsewhere">
-            <ExternalLinks />
+            <ExternalLinks variant="icon" />
           </nav>
         </div>
 

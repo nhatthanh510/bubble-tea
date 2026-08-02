@@ -39,7 +39,6 @@ export const whyBobaHouse = [
 export const gallery = {
   heading: "Our Shop Gallery",
   subheading: "Handcrafted with love in the heart of Tasmania.",
-  ctaLabel: "View All Photos",
   /* Stitch captioned its cup-lineup shot "Signature Brews". The feature panel
      here shows a drink beside a bowl of popcorn chicken, so the caption names
      what is actually in frame. */

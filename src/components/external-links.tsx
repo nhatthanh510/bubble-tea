@@ -1,30 +1,61 @@
-import { MapPin, MessageCircle, ShoppingBag } from "lucide-react";
+import type { ComponentType, SVGProps } from "react";
+import { Scooter, Star } from "lucide-react";
 import { externalLinks } from "@/content/site";
 
 /**
- * Google / Facebook / Uber Eats, shown in the footer and again in the Visit
- * card so the links are reachable without scrolling to the bottom.
+ * Google / Facebook / Uber Eats, shown in the Visit card and again in the
+ * footer.
  *
- * Labelled pills rather than icon-only buttons: lucide ships no brand marks,
- * and a bare globe or camera glyph gives no clue where it goes.
+ * Two layouts so the two placements don't read as the same block repeated:
+ * "stacked" is the labelled pill column under Get Directions, "icon" is the
+ * compact circular row in the footer, where the surrounding copy already says
+ * who we are.
+ *
+ * Colour stays on the site palette. Uber Eats takes the filled Ink pill because
+ * it is the one transactional link of the three; Google and Facebook stay
+ * outlined so the ordering path reads first.
  */
 
-const icons = {
-  google: MapPin,
-  facebook: MessageCircle,
-  ubereats: ShoppingBag,
+/** lucide ships no brand marks, so the Facebook glyph is inlined. */
+function FacebookMark(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+    </svg>
+  );
+}
+
+const icons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
+  google: Star,
+  facebook: FacebookMark,
+  ubereats: Scooter,
+};
+
+const pillStyles = {
+  google: "border-hairline bg-card text-ink hover:bg-caramel-tint",
+  facebook: "border-hairline bg-card text-ink hover:bg-caramel-tint",
+  ubereats: "border-ink bg-ink text-canvas hover:bg-cocoa hover:border-cocoa",
 } as const;
 
 export function ExternalLinks({
   className,
-  tone = "light",
+  variant = "stacked",
 }: {
   className?: string;
-  /** "light" sits on Canvas/Band, "card" sits on a white card. */
-  tone?: "light" | "card";
+  /** "stacked" is the labelled pill column; "icon" is the footer row. */
+  variant?: "stacked" | "icon";
 }) {
+  const isIcon = variant === "icon";
+
   return (
-    <ul className={["flex flex-wrap gap-3", className].filter(Boolean).join(" ")}>
+    <ul
+      className={[
+        isIcon ? "flex flex-wrap gap-3" : "flex flex-col items-start gap-3",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       {externalLinks.map((link) => {
         const Icon = icons[link.key];
         return (
@@ -34,15 +65,18 @@ export function ExternalLinks({
               target="_blank"
               rel="noreferrer"
               title={link.description}
-              className={[
-                "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-[0.9375rem] font-medium transition-colors duration-200",
-                tone === "card"
-                  ? "border-hairline bg-canvas text-ink hover:bg-caramel-tint"
-                  : "border-hairline bg-card text-ink hover:bg-caramel-tint",
-              ].join(" ")}
+              aria-label={isIcon ? link.label : undefined}
+              className={
+                isIcon
+                  ? "inline-flex size-11 items-center justify-center rounded-full bg-card text-ink transition-colors duration-200 hover:bg-caramel-tint"
+                  : [
+                      "inline-flex min-h-11 items-center gap-2.5 rounded-full border px-5 font-medium transition-colors duration-200",
+                      pillStyles[link.key],
+                    ].join(" ")
+              }
             >
-              <Icon aria-hidden="true" className="size-4" strokeWidth={1.75} />
-              {link.label}
+              <Icon aria-hidden="true" className="size-[1.125rem] shrink-0" />
+              {isIcon ? null : link.label}
             </a>
           </li>
         );

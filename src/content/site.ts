@@ -59,19 +59,19 @@ export const navLinks = [
 export const externalLinks = [
   {
     key: "google",
-    label: "Google",
+    label: "Review us on Google",
     description: "Reviews and directions on Google Maps",
     href: "https://www.google.com/maps/search/?api=1&query=Boba+House+155+Charles+Street+Launceston+TAS+7250",
   },
   {
     key: "facebook",
-    label: "Facebook",
+    label: "Follow us on Facebook",
     description: "Boba House on Facebook",
     href: "https://www.facebook.com/p/BOBA-HOUSE-100064009690727/",
   },
   {
     key: "ubereats",
-    label: "Uber Eats",
+    label: "Order on Uber Eats",
     description: "Order for delivery or pickup on Uber Eats",
     href: "https://www.ubereats.com/au/store/boba-house/6tSjJcq1Qmid-oyikU08FA",
   },

@@ -16,7 +16,6 @@ export type MenuItem = {
   name: string;
   description: string;
   priceCents: number;
-  badge?: string;
 };
 
 export type MenuCategory = {
@@ -34,9 +33,8 @@ function item(
   name: string,
   description: string,
   priceCents: number,
-  badge?: string,
 ): MenuItem {
-  return { id, name, description, priceCents, badge };
+  return { id, name, description, priceCents };
 }
 
 /** Uber Eats' four top-ranked items, in its own order. */
@@ -46,7 +44,6 @@ export const featured = [
     name: "Brown Sugar Milk",
     description: "Sweet and creamy milk infused with brown sugar.",
     priceCents: 810,
-    badge: "No. 1 most liked",
     image: media.featBrownSugarMilk,
   },
   {
@@ -55,7 +52,6 @@ export const featured = [
     description:
       "Crispy bites filled with juicy chicken, bursting with Taiwanese-inspired flavours.",
     priceCents: 1350,
-    badge: "No. 2 most liked",
     image: media.featChickenBites,
   },
   {
@@ -63,7 +59,6 @@ export const featured = [
     name: "Taro Milk Tea",
     description: "Creamy tea infused with taro flavour.",
     priceCents: 790,
-    badge: "No. 3 most liked",
     image: media.featTaroMilkTea,
   },
   {
@@ -71,7 +66,6 @@ export const featured = [
     name: 'Taiwanese "Original" Large Fried Chicken',
     description: "Crispy fried chicken with a Taiwanese twist.",
     priceCents: 1550,
-    badge: "Kitchen favourite",
     image: media.featFriedChicken,
   },
 ] as const;
@@ -111,8 +105,8 @@ export const categories: MenuCategory[] = [
     id: "milk-tea",
     label: "Milk Tea",
     items: [
-      item("brown-sugar-milk", "Brown Sugar Milk", "Sweet and creamy milk infused with brown sugar.", 810, "No. 1 most liked"),
-      item("taro-milk-tea", "Taro Milk Tea", "Creamy tea infused with taro flavour.", 790, "No. 3 most liked"),
+      item("brown-sugar-milk", "Brown Sugar Milk", "Sweet and creamy milk infused with brown sugar.", 810),
+      item("taro-milk-tea", "Taro Milk Tea", "Creamy tea infused with taro flavour.", 790),
       item("jasmine-green-milk-tea", "Jasmine Green Milk Tea", "Floral and creamy tea infused with jasmine green tea leaves.", 750),
       item("matcha-milk-tea", "Matcha Milk Tea", "Green tea infused milk tea with a subtle matcha flavour.", 790),
       item("mango-milk-tea", "Mango Milk Tea", "Sweet and creamy tea infused with mango flavour.", 790),
@@ -132,7 +126,7 @@ export const categories: MenuCategory[] = [
     id: "snack-and-desserts",
     label: "Snack and desserts",
     items: [
-      item("taiwanese-chicken-bites", "Taiwanese style chicken bites", "Crispy bites filled with juicy chicken, bursting with Taiwanese-inspired flavours.", 1350, "No. 2 most liked"),
+      item("taiwanese-chicken-bites", "Taiwanese style chicken bites", "Crispy bites filled with juicy chicken, bursting with Taiwanese-inspired flavours.", 1350),
       item("original-large-fried-chicken", 'Taiwanese "Original" Large Fried Chicken', "Crispy fried chicken with a Taiwanese twist.", 1550),
       item("chicken-nuggets-and-chips", "Chicken Nuggets and Chips", "Crispy chicken pieces served with golden chips.", 1300),
       item("calamari-squid-rings-and-chips", "Calamari Squid Rings and Chips", "Crispy squid rings served with chips.", 1300),

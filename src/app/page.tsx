@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { ArrowRight, Clock, Mail, MapPin, Phone, ShoppingBag } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, ShoppingBag } from "lucide-react";
 import { AnchorButton } from "@/components/ui/button";
 import { IconMedallion } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
@@ -179,22 +179,14 @@ function ShopGallery() {
           id="gallery-heading"
           title={gallery.heading}
           subtitle={gallery.subheading}
-          action={
-            <a
-              href={contact.uberEatsHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-ink underline-offset-4 hover:underline"
-            >
-              {gallery.ctaLabel}
-              <ArrowRight aria-hidden="true" className="size-4" strokeWidth={1.75} />
-            </a>
-          }
         />
 
         {/* Fixed band height on desktop keeps the feature image from stretching
-            to the combined height of the two stacked images. */}
-        <div className="mt-12 grid gap-5 lg:h-[32rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            to the combined height of the two stacked images. grid-rows-1 is
+            load-bearing: without an explicit track the row auto-sizes to the
+            feature image's 4/3 ratio, h-full resolves against that instead of
+            the band, and the images overflow into the section below. */}
+        <div className="mt-12 grid gap-5 lg:h-[32rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-rows-1">
           <Reveal className="relative overflow-hidden rounded-card lg:h-full">
             <Image
               src={media.galleryFeature.src}
@@ -242,11 +234,11 @@ function Values() {
   return (
     <section
       aria-label="What we stand for"
-      className="bg-band pb-(--spacing-section)"
+      className="bg-canvas pb-(--spacing-section)"
     >
       {/* Unequal columns keep this off the banned three-equal-card grid without
           the staircase offsets, which just read as broken alignment. */}
-      <div className="container-page grid gap-x-10 gap-y-10 border-t border-hairline pt-12 sm:grid-cols-2 lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-x-16">
+      <div className="container-page grid gap-x-10 gap-y-10 pt-12 sm:grid-cols-2 lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-x-16">
         {values.map((value, index) => (
           <Reveal
             key={value.title}
@@ -338,23 +330,20 @@ function VisitOurHouse() {
                 </DetailRow>
               </dl>
 
-              <AnchorButton
-                href={location.directionsHref}
-                target="_blank"
-                rel="noreferrer"
-                variant="mocha"
-                className="mt-10"
-              >
-                {visit.ctaLabel}
-              </AnchorButton>
+              {/* Get Directions leads. The three destinations stack beneath it
+                  at a wider interval than they sit from each other, so the
+                  primary action reads as its own step. */}
+              <div className="mt-10 flex flex-col items-start">
+                <AnchorButton
+                  href={location.directionsHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="mocha"
+                >
+                  {visit.ctaLabel}
+                </AnchorButton>
 
-              {/* Same three destinations as the footer, reachable without
-                  scrolling to the bottom of the page. */}
-              <div className="mt-8 border-t border-hairline pt-6">
-                <h3 className="text-meta font-medium text-cocoa uppercase">
-                  Find us elsewhere
-                </h3>
-                <ExternalLinks tone="card" className="mt-3" />
+                <ExternalLinks className="mt-7" />
               </div>
             </div>
 

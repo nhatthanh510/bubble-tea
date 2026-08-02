@@ -160,11 +160,10 @@ function OrderRoutes() {
   );
 }
 
-/* DESIGN.md §8 #2 — Stitch drew this as three equal columns; rendered as the
-   same offset divider row used on the landing page. */
+/* DESIGN.md §8 #2 — Stitch drew this as three equal columns. Rendered as one
+   divider row on unequal columns, matching the landing page's values row. The
+   staggered top offsets this used to carry just read as broken alignment. */
 function FreshnessPromise() {
-  const offsets = ["lg:mt-0", "lg:mt-12", "lg:mt-24"];
-
   return (
     <section
       aria-labelledby="freshness-heading"
@@ -177,26 +176,29 @@ function FreshnessPromise() {
           subtitle={freshnessPromise.subheading}
         />
 
-        <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-12 grid gap-x-10 gap-y-10 border-t border-hairline pt-12 sm:grid-cols-2 lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-x-16">
           {freshnessPromise.items.map((entry, index) => (
             <Reveal
               key={entry.title}
               index={index}
               className={[
-                "border-t border-hairline pt-8",
-                offsets[index],
-                index === 2 ? "md:col-span-2 lg:col-span-1" : undefined,
+                "flex gap-4",
+                index === 2 ? "sm:col-span-2 lg:col-span-1" : undefined,
               ]
                 .filter(Boolean)
                 .join(" ")}
             >
-              <IconMedallion name={entry.icon} />
-              <h3 className="mt-5 text-card-title font-semibold text-ink">
-                {entry.title}
-              </h3>
-              <p className="mt-3 max-w-[46ch] leading-[1.65] text-cocoa">
-                {entry.body}
-              </p>
+              <span className="shrink-0">
+                <IconMedallion name={entry.icon} />
+              </span>
+              <div>
+                <h3 className="text-card-title font-semibold text-ink">
+                  {entry.title}
+                </h3>
+                <p className="mt-2 max-w-[42ch] leading-[1.6] text-cocoa">
+                  {entry.body}
+                </p>
+              </div>
             </Reveal>
           ))}
         </div>

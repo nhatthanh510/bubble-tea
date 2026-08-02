@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 type SectionHeadingProps = {
   title: ReactNode;
   subtitle?: string;
-  /** Optional trailing action, e.g. the gallery's "View All Photos" link. */
+  /** Optional trailing action rendered opposite the title. */
   action?: ReactNode;
   id?: string;
 };
