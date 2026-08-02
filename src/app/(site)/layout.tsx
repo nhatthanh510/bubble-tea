@@ -6,7 +6,7 @@ import {
   Plus_Jakarta_Sans,
   Quicksand,
 } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StickyOrderBar } from "@/components/sticky-order-bar";
