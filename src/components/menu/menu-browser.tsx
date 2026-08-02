@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { Search } from "lucide-react";
 import { MenuRow } from "@/components/menu/menu-row";
-import { ItemArt } from "@/lib/artwork";
 import { AnchorButton } from "@/components/ui/button";
 import { contact } from "@/content/site";
 import {
@@ -115,10 +115,13 @@ export function MenuBrowser() {
                       key={entry.id}
                       className="overflow-hidden rounded-card border border-hairline bg-card shadow-[var(--shadow-card)] transition-transform duration-300 ease-[var(--ease-spring)] hover:-translate-y-0.5"
                     >
-                      <ItemArt
-                        name={entry.name}
-                        categoryId={entry.categoryId}
-                        className="aspect-[4/3] w-full"
+                      <Image
+                        src={entry.image.src}
+                        alt={entry.image.alt}
+                        width={entry.image.width}
+                        height={entry.image.height}
+                        sizes="(min-width: 768px) 30vw, 100vw"
+                        className="aspect-[4/3] w-full bg-band object-cover"
                       />
                       <div className="p-6">
                         <span className="rounded-full bg-caramel-tint px-2.5 py-1 text-[0.875rem] font-medium text-mocha">
@@ -149,7 +152,7 @@ export function MenuBrowser() {
               >
                 <ul className="border-b border-hairline">
                   {category.items.map((item) => (
-                    <MenuRow key={item.id} item={item} categoryId={category.id} />
+                    <MenuRow key={item.id} item={item} />
                   ))}
                 </ul>
               </MenuSection>

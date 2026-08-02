@@ -8,20 +8,25 @@
 --------------------------------------------------------------------------- */
 
 @theme {
-  /* §2 Colour */
-  --color-canvas: #fdf7f4;
-  --color-band: #f7ede8;
-  --color-card: #ffffff;
-  --color-ink: #1e1512;
-  --color-cocoa: #5c4b42;
-  --color-mocha: #7a6250;
-  --color-caramel-tint: #f2dcc0;
-  --color-caramel: #c08b4e;
-  --color-hairline: rgba(120, 90, 70, 0.12);
+  /* §2 Colour — exact values from the Stitch "Earth & Boba" design system
+     (stitch_boba_house_launceston_website/boba_house_design_system/DESIGN.md).
+     Local names are kept; Stitch's own token name is noted alongside. */
+  --color-canvas: #fff8f6; /* surface */
+  --color-band: #f4ecea; /* surface-container */
+  --color-band-soft: #f9f2f0; /* surface-container-low */
+  --color-card: #ffffff; /* surface-container-lowest */
+  --color-ink: #1e1b1a; /* on-surface */
+  --color-cocoa: #4f4441; /* on-surface-variant */
+  --color-mocha: #6e5b44; /* secondary */
+  --color-caramel-tint: #f8dfc0; /* secondary-container */
+  --color-caramel: #c08b4e; /* accent — see §8 #4 */
+  --color-hairline: #d3c3be; /* outline-variant */
+  /* Stitch also ships a sage tertiary (#d9eaa3) for the provenance badge.
+     Deliberately unused — §8 #4 keeps the system to a single accent. */
 
-  /* §3 Typography */
-  --font-display: var(--font-outfit), ui-sans-serif, sans-serif;
-  --font-body: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  /* §3 Typography — Stitch pairs Quicksand with Plus Jakarta Sans. */
+  --font-display: var(--font-quicksand), ui-sans-serif, sans-serif;
+  --font-body: var(--font-jakarta), ui-sans-serif, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-editorial: var(--font-instrument-serif), serif;
 
@@ -40,18 +45,21 @@
   --text-meta--line-height: 1.4;
   --text-meta--letter-spacing: 0.08em;
 
-  /* §5 Layout */
+  /* §5 Layout — Stitch: 1280px max, 20px gutter mobile / 64px desktop,
+     8px base unit, 48px section rhythm. */
   --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
-  --spacing-section: clamp(3.5rem, 8vw, 7rem);
-  --container-page: 1400px;
+  --spacing-section: clamp(3rem, 6vw, 5.5rem);
+  --container-page: 1280px;
 
-  --radius-card: 1.5rem;
-  --radius-field: 0.75rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
+  --radius-field: 0.5rem;
 
-  /* §2 Shadows — tinted to the canvas hue, never neutral, never a glow */
-  --shadow-card: 0 18px 40px -24px rgba(94, 62, 42, 0.28);
-  --shadow-lift: 0 26px 54px -26px rgba(94, 62, 42, 0.36);
-  --shadow-bar: 0 20px 46px -20px rgba(94, 62, 42, 0.32);
+  /* §2 Shadows — Stitch's "Boba Shadow": low opacity, diffused, tinted with
+     the primary brown (rgba(114, 89, 80, 0.1)). Never neutral, never a glow. */
+  --shadow-card: 0 12px 32px -18px rgba(114, 89, 80, 0.32);
+  --shadow-lift: 0 22px 48px -22px rgba(114, 89, 80, 0.4);
+  --shadow-bar: 0 18px 42px -18px rgba(114, 89, 80, 0.36);
 
   /* §6 Motion — spring stiffness 100 / damping 20 */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -106,10 +114,12 @@
   }
 
   /* §6 — staggered cascade reveal. --reveal-index drives the delay.
-     Gated on .js-reveal (set synchronously in <head>) so that if scripting is
-     off, or the bundle never arrives, content renders visible instead of
-     stranded at opacity 0. */
-  .js-reveal .reveal {
+     Gated on [data-js-reveal] (set synchronously before paint) so that if
+     scripting is off, or the bundle never arrives, content renders visible
+     instead of stranded at opacity 0. It is a data attribute rather than a
+     class because React owns <html class> — mutating that pre-hydration is a
+     hydration mismatch. */
+  [data-js-reveal] .reveal {
     opacity: 0;
     transform: translate3d(0, 16px, 0);
     transition:
@@ -118,9 +128,60 @@
     transition-delay: calc(var(--reveal-index, 0) * 70ms);
   }
 
-  .js-reveal .reveal[data-visible="true"] {
+  [data-js-reveal] .reveal[data-visible="true"] {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+
+  /* Mobile navigation drawer.
+     A native <dialog> centres itself by default; this pins it to the right
+     edge, full height. `allow-discrete` plus @starting-style let it slide in
+     and out even though `display` is toggling — browsers without that support
+     simply show it instantly, which is a fine degradation. */
+  .nav-drawer {
+    margin: 0 0 0 auto;
+    height: 100%;
+    max-height: none;
+    width: min(21rem, 86vw);
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    transform: translateX(100%);
+    transition:
+      transform 320ms var(--ease-spring),
+      overlay 320ms allow-discrete,
+      display 320ms allow-discrete;
+  }
+
+  .nav-drawer[open] {
+    transform: translateX(0);
+  }
+
+  @starting-style {
+    .nav-drawer[open] {
+      transform: translateX(100%);
+    }
+  }
+
+  .nav-drawer::backdrop {
+    background-color: rgb(30 27 26 / 0.45);
+    opacity: 0;
+    transition:
+      opacity 320ms ease,
+      overlay 320ms allow-discrete,
+      display 320ms allow-discrete;
+  }
+
+  .nav-drawer[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .nav-drawer[open]::backdrop {
+      opacity: 0;
+    }
   }
 
   /* §6 — the one perpetual micro-loop on the page */
@@ -166,7 +227,7 @@
     scroll-behavior: auto;
   }
 
-  .js-reveal .reveal {
+  [data-js-reveal] .reveal {
     opacity: 1;
     transform: none;
     transition: none;

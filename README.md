@@ -31,7 +31,7 @@ Next.js 16 (App Router) · React 19 · Tailwind v4 · TypeScript.
 src/app/globals.css      all design tokens (@theme). Tailwind v4 is CSS-first —
                          there is no tailwind.config.ts for theme values.
 src/content/             all copy: site.ts, landing.ts, menu.ts, ordering.ts
-src/lib/images.ts        every image slot, in one place
+src/lib/media.ts         every image slot, in one place
 src/components/          shared chrome and UI primitives
 ```
 
@@ -40,21 +40,53 @@ Server Components by default. Only `mobile-nav`, `nav-link`, `reveal` and `menu-
 
 ## Imagery
 
-There are no photographs and no `<img>` elements anywhere. The Uber Eats storefront carries no
-per-item photography, so every visual is vector artwork generated in `src/lib/artwork.tsx`:
+Every visual is a raster file — WebP, with a JPEG of the same name beside it. Nothing is inline SVG.
 
-- **Drinks** are drawn from the item's own name. `paletteFor()` matches a flavour keyword to a
-  liquid, base, cap and garnish colour, so Taro Milk Tea renders purple with pearls and Kiwi Soda
-  renders green with bubbles. Add a flavour by adding one row to the `FLAVOURS` table.
-- **Vessels** come from the category: milk teas get a lidded cup with pearls, brewed teas a clear
-  glass, sodas a bubbled glass, smoothies and slushies a domed cup with ice.
-- **Snacks** pick a variant from the name — bites, cutlet, nuggets, calamari, flathead.
-- **Scenes** (`CupRowScene`, `IngredientsScene`, `SnackScene`, `InteriorScene`, `CounterScene`,
-  `MapArt`) cover the hero, the Why panels, the gallery and the Visit card.
+```bash
+npm run images     # rebuild everything below from assets/stitch/
+```
 
-All of it is pure SVG in server components: no network requests, no image optimiser, no layout
-shift, and it scales cleanly to any container. Swapping in real photography later means replacing
-the artwork components at their call sites.
+`scripts/build-images.mjs` produces:
+
+| Output | What |
+|---|---|
+| `public/images/<slot>.<hash>.webp` + `.jpg` | 12 photographs — hero, Why panels, gallery, Orders hero, 4 Most Popular cards |
+| `public/images/menu/<id>.<hash>.webp` | one 320px photograph per menu item, all 64 |
+| `public/og.jpg` | 1200×630 social card |
+| `favicon.ico`, `favicon.png`, `apple-icon.png`, `icon-192/512.png` | icon set |
+
+Sources are the Stitch-generated photographs staged in `assets/stitch/`. `scripts/lib/manifest.mjs`
+maps every slot and every menu id to a source, a crop and a framing. There are 20 usable source
+photos for 64 items, so a source is reused across a flavour family — each reuse slides a different
+square window over the source, so no two thumbnails are identical. To improve coverage, add photos
+to `assets/stitch/`, point the relevant ids at them, and re-run.
+
+Two rules the mapping enforces, both learned the hard way:
+
+- The five cups in the lineup shot have their **flavour names printed on them**, so those crops are
+  locked to the flavour they actually show. Reusing them elsewhere mislabels the drink.
+- `img05` is a **phone-app mockup**, not a photograph — status bar, back arrow and a `$100` price
+  panel. Only the middle band is usable.
+
+**Filenames are content-hashed.** Replacing a slot's artwork produces a new URL, so neither Next's
+image optimiser nor the browser can serve stale bytes. `npm run images` rewrites
+`src/lib/image-manifest.json`; `src/lib/media.ts` resolves slots through it and throws if the
+pipeline has not been run. `public/images` is wiped each run, so old fingerprints never pile up.
+
+The Visit card embeds a **live Google Map** (`src/components/store-map.tsx`) using the keyless
+`output=embed` endpoint, with the generated still image underneath as a fallback for blocked
+iframes. Set `NEXT_PUBLIC_GOOGLE_MAPS_KEY` to switch to the supported Maps Embed API.
+
+## SEO
+
+- Per-route `title`/`description`, canonical URLs, OpenGraph and Twitter `summary_large_image`
+- `Restaurant` JSON-LD built from the same content modules the pages render — address, phone,
+  opening hours, 4.6★/140 rating, and the full 7-section / 64-item menu; plus `BreadcrumbList`
+  on every route and an `ItemList` of the best sellers on `/menu`
+- `sitemap.xml`, `robots.txt` and `site.webmanifest` generated from `src/content/site.ts`
+
+Set `NEXT_PUBLIC_SITE_URL` in the deploy environment — it drives `metadataBase`, OG URLs, the
+sitemap and JSON-LD. It defaults to `https://www.bobahouse.com.au`.
 
 ## Menu data
 

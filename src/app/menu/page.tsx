@@ -1,16 +1,39 @@
 import type { Metadata } from "next";
 import { MenuBrowser } from "@/components/menu/menu-browser";
 import { Reveal } from "@/components/reveal";
+import {
+  JsonLd,
+  breadcrumbJsonLd,
+  featuredItemsJsonLd,
+} from "@/lib/structured-data";
+
+const title = "Menu — Bubble Tea, Fruit Tea & Taiwanese Snacks";
+const description =
+  "The full Boba House menu: brewed teas from $5.40, milk teas, fruit teas, smoothies, slushies, popping soda and Taiwanese-style snacks, made to order in Launceston.";
 
 export const metadata: Metadata = {
-  title: "Menu",
-  description:
-    "Milk teas, fruit teas, Taiwanese-style snacks and toppings, made to order in Launceston.",
+  title,
+  description,
+  alternates: { canonical: "/menu" },
+  openGraph: {
+    title,
+    description,
+    url: "/menu",
+    images: ["/og.jpg"],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
 };
 
 export default function MenuPage() {
   return (
     <section className="bg-canvas py-(--spacing-section)">
+      <JsonLd data={featuredItemsJsonLd()} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Menu", path: "/menu" },
+        ])}
+      />
       <div className="container-page">
         <Reveal>
           <h1 className="text-section font-semibold text-ink">Menu</h1>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Phone, ShoppingBag } from "lucide-react";
 import { AnchorButton } from "@/components/ui/button";
 import { IconMedallion } from "@/components/icon";
@@ -11,17 +12,30 @@ import {
   ordersHero,
   uberEatsSteps,
 } from "@/content/ordering";
-import { CounterScene } from "@/lib/artwork";
+import { media } from "@/lib/media";
+import { JsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
+
+const title = "How to Order — Delivery & Pickup in Launceston";
+const description =
+  "Order Boba House on Uber Eats for delivery or pickup, or call 0481 816 454 during trading hours. Open Mon–Sat 10am–5pm, Sun 11am–4:30pm at 155 Charles Street.";
 
 export const metadata: Metadata = {
-  title: "How to Order",
-  description:
-    "Order Boba House through Uber Eats for delivery or pickup, or call the shop during trading hours.",
+  title,
+  description,
+  alternates: { canonical: "/orders" },
+  openGraph: { title, description, url: "/orders", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
 };
 
 export default function OrdersPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "How to Order", path: "/orders" },
+        ])}
+      />
       <Hero />
       <OrderRoutes />
       <FreshnessPromise />
@@ -48,7 +62,15 @@ function Hero() {
         </div>
 
         <Reveal index={2} className="lg:justify-self-end">
-          <CounterScene className="aspect-[4/3] max-h-80 w-full rounded-card shadow-[var(--shadow-lift)]" />
+          <Image
+            src={media.ordersCounter.src}
+            alt={media.ordersCounter.alt}
+            width={media.ordersCounter.width}
+            height={media.ordersCounter.height}
+            priority
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="aspect-[4/3] max-h-80 w-full rounded-card bg-band object-cover shadow-[var(--shadow-lift)]"
+          />
         </Reveal>
       </div>
     </section>

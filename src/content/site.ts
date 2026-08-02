@@ -10,9 +10,18 @@ export const site = {
   name: "Boba House",
   tagline: "Artisanal Brews & Handcrafted Bites.",
   description:
-    "Artisanal bubble tea and handcrafted Taiwanese-style bites in the heart of Launceston, Tasmania.",
+    "Artisanal bubble tea, fruit teas and handcrafted Taiwanese-style bites, made to order in the heart of Launceston, Tasmania.",
   provenance: "Tasmanian Owned & Operated",
   colophon: "Designed with love in Tasmania",
+  /**
+   * Canonical origin. Drives metadataBase, OG URLs, the sitemap and JSON-LD —
+   * set NEXT_PUBLIC_SITE_URL in the deploy environment to the real domain.
+   */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bobahouse.com.au",
+  /** Uber Eats reports 4.6 from 140+ reviews. */
+  rating: { value: 4.6, count: 140 },
+  priceRange: "$",
+  cuisine: ["Bubble Tea", "Taiwanese", "Drinks"],
 } as const;
 
 export const contact = {
@@ -42,15 +51,28 @@ export const navLinks = [
   { href: "/orders", label: "Orders" },
 ] as const;
 
-export const footerLinks = [
-  { href: "/orders", label: "Privacy Policy" },
-  { href: "/orders", label: "Store Locator" },
-  { href: "/orders", label: "Contact Us" },
-  { href: "/orders", label: "Terms of Service" },
-] as const;
-
-export const socialLinks = [
-  { href: "https://www.bobahouse.com.au", label: "Boba House website" },
-  { href: "https://www.instagram.com", label: "Boba House on Instagram" },
-  { href: "https://www.tiktok.com", label: "Boba House on TikTok" },
+/**
+ * The only off-site places worth sending people. The previous footer carried
+ * Privacy Policy / Store Locator / Contact Us / Terms of Service, all pointing
+ * at /orders — four links that went nowhere real.
+ */
+export const externalLinks = [
+  {
+    key: "google",
+    label: "Google",
+    description: "Reviews and directions on Google Maps",
+    href: "https://www.google.com/maps/search/?api=1&query=Boba+House+155+Charles+Street+Launceston+TAS+7250",
+  },
+  {
+    key: "facebook",
+    label: "Facebook",
+    description: "Boba House on Facebook",
+    href: "https://www.facebook.com/p/BOBA-HOUSE-100064009690727/",
+  },
+  {
+    key: "ubereats",
+    label: "Uber Eats",
+    description: "Order for delivery or pickup on Uber Eats",
+    href: "https://www.ubereats.com/au/store/boba-house/6tSjJcq1Qmid-oyikU08FA",
+  },
 ] as const;

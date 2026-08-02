@@ -27,30 +27,38 @@ declines to decorate.
 
 ## 2. Colour Palette & Roles
 
-- **Blush Canvas** (`#FDF7F4`) — Primary page background. Warm off-white with a rose undertone.
-- **Warm Band** (`#F7EDE8`) — Alternating section background. Establishes vertical rhythm without borders.
-- **Card White** (`#FFFFFF`) — Elevated surfaces only: the Visit Our House card, menu cards, the sticky order bar.
-- **Espresso Ink** (`#1E1512`) — Primary text, headlines, and the primary button fill. Near-black with a brown bias.
-- **Cocoa Muted** (`#5C4B42`) — Body copy, descriptions, metadata. Never below 16px.
-- **Mocha** (`#7A6250`) — Tertiary actions (`Get Directions`), the hero's editorial italic line, caption chips.
-- **Caramel Tint** (`#F2DCC0`) — Icon medallions, badge fills, hover washes. A tint, not an accent.
-- **Caramel** (`#C08B4E`) — **The single accent.** Links, focus rings, active nav underline, price emphasis, the
-  accented phrase in "How to get your *Boba Fix*". Saturation 47% — well under the 80% ceiling.
-- **Hairline** (`rgba(120, 90, 70, 0.12)`) — 1px structural rules, card borders, divider tops.
+Values are taken verbatim from the exported Stitch system, *Earth & Boba*
+(`stitch_boba_house_launceston_website/boba_house_design_system/DESIGN.md`). Stitch's own token
+name is given in brackets so the two can be diffed.
+
+- **Canvas** (`#FFF8F6`) — Primary page background. Warm cream, chosen over pure white to feel organic. [surface]
+- **Band** (`#F4ECEA`) — Alternating section background; vertical rhythm without borders. [surface-container]
+- **Band Soft** (`#F9F2F0`) — The lighter of the two tonal bands, for nested panels. [surface-container-low]
+- **Card** (`#FFFFFF`) — Elevated surfaces only: the Visit card, menu cards, the sticky order bar. [surface-container-lowest]
+- **Ink** (`#1E1B1A`) — Primary text, headlines, and the primary button fill. [on-surface]
+- **Cocoa** (`#4F4441`) — Body copy, descriptions, metadata. Never below 16px. [on-surface-variant]
+- **Mocha** (`#6E5B44`) — Tertiary actions (`Get Directions`), the hero's editorial italic line, chips. [secondary]
+- **Caramel Tint** (`#F8DFC0`) — Icon medallions, badge fills, hover washes. A tint, not an accent. [secondary-container]
+- **Caramel** (`#C08B4E`) — **The single accent.** Links, focus rings, active nav underline, price
+  emphasis, the accented phrase in "How to get your *Boba Fix*". Saturation 47%, under the 80% ceiling.
+- **Hairline** (`#D3C3BE`) — 1px structural rules, card borders, divider tops. [outline-variant]
 
 **Constraints**
-- One accent. Caramel is it. Nothing else may compete.
-- Pure black (`#000000`) is banned. Espresso Ink is the floor.
+- One accent. Caramel is it. Stitch's sage tertiary (`#D9EAA3`) is deliberately unused — see §8 #4.
+- Pure black (`#000000`) is banned. Ink is the floor. (Stitch's `primary` is `#110402`; Ink is used
+  in its place so text and fills share one value.)
 - The palette is uniformly warm. No cool greys, no slate, no blue-tinged shadow.
-- Shadows tint to the canvas hue: `0 18px 40px -24px rgba(94, 62, 42, 0.28)`. Never neutral grey, never a glow.
+- Shadows follow Stitch's "Boba Shadow": low-opacity, diffused, tinted with the primary brown —
+  `0 12px 32px -18px rgba(114, 89, 80, 0.32)`. Never neutral grey, never a glow.
 
 ---
 
 ## 3. Typography Rules
 
-- **Display — `Outfit`** (500/600/700). Geometric grotesk matching the Stitch wordmark's character.
-  Tracking `-0.02em` at display sizes, `-0.01em` at section headings. Hierarchy through weight, not size.
-- **Body — `Geist`** (400/500). Leading `1.65`, measure capped at `65ch`, colour Cocoa Muted.
+- **Display — `Quicksand`** (500/600/700). The rounded geometric face Stitch specifies; its soft
+  terminals echo the shape language of a boba pearl. Tracking `-0.02em` at display sizes, `-0.01em`
+  at section headings. Hierarchy through weight, not size.
+- **Body — `Plus Jakarta Sans`** (400/500/600). Leading `1.65`, measure capped at `65ch`, colour Cocoa.
 - **Mono — `Geist Mono`** (400/500). Prices, opening hours, phone numbers, addresses. Tabular alignment
   in menu rows so the price column reads as a column.
 - **Editorial — `Instrument Serif`, italic only.** Exactly one role: the hero's second headline line
@@ -105,19 +113,24 @@ a Caramel Tint sweep. Circular spinners are banned.
 Caption chips sit *inside* the image's bottom-left padding box, never overlapping subject matter,
 with a Card White pill behind them.
 
-**Illustration** — there is no photography. Every visual is vector artwork (`src/lib/artwork.tsx`)
-drawn in the same warm palette as the UI, on a Caramel Tint → Warm Band gradient ground. Drinks are
-coloured from their real flavour and given the vessel their category implies, so the artwork is
-information, not decoration. Strokes are `#6B4F3A` at 40–50% opacity; every subject stands on a
-shared counter line so a row of them reads as one photograph would.
+**Imagery** — raster only, WebP with a JPEG beside it, built by `npm run images` (§9). The hero,
+Why panels, gallery, Orders hero and the four Most Popular cards use the Stitch-generated
+photography staged in `assets/stitch/`. Menu rows that have no photograph fall back to a
+flavour-accurate thumbnail rendered from `scripts/lib/drink-svg.mjs` — drinks are coloured from
+their real flavour and given the vessel their category implies, so the thumbnail is information,
+not decoration. No `<img>` without an explicit `width`/`height`; every slot carries a `bg-band`
+placeholder so nothing flashes white while decoding.
 
 ---
 
 ## 5. Layout Principles
 
 - CSS Grid for all multi-column structure. No flexbox percentage arithmetic, no `calc()` width hacks.
-- Page container: `max-width: 1400px`, centred, gutter `clamp(1.25rem, 4vw, 4rem)`.
-- Section rhythm: vertical padding `clamp(3.5rem, 8vw, 7rem)`. Alternating Blush Canvas / Warm Band.
+- Page container: `max-width: 1280px` (Stitch's 7xl), centred, gutter `clamp(1.25rem, 4vw, 4rem)` —
+  20px at mobile, 64px at desktop, matching the export.
+- 8px base unit drives all spacing. Section rhythm: vertical padding `clamp(3rem, 6vw, 5.5rem)`,
+  alternating Canvas / Band.
+- Radii: `0.5rem` fields, `1rem` cards, `1.5rem` large panels, full pill on every button and chip.
 - Section headings are **left-aligned** with a short Caramel rule beneath. Not centred.
 - Hero is an asymmetric split — copy column narrower than the image column on desktop; on mobile it
   becomes a single stacked column with the image first.
@@ -182,7 +195,7 @@ Recorded so they are visible and reversible.
 | 2 | Values row as 3 equal columns | Asymmetric offset row on border-top dividers | Same ban; a different treatment so the page does not repeat itself |
 | 3 | Centred section headings with a centred rule | Left-aligned heading, rule beneath | Variance 6 — §5 |
 | 4 | Sage-green badge **and** caramel = two accents | Caramel Tint badge only | §2 allows exactly one accent |
-| 5 | Plain hero headline | A small rounded boba photo set inline at type height within the headline | The signature inline-image-typography technique; stacks below the headline under 768px |
+| 5 | Plain hero headline | ~~Inline photo set at type height inside the headline~~ — **reverted**, headline is plain | Tried the signature inline-image technique; it pushed "& Bites:" onto its own line at most widths, giving three ragged lines. Two clean lines won |
 | 6 | `© 2024` | Current year | Stale copyright |
 
 Retained from Stitch because they are content decisions, not design ones: the `(03) 63XX XXXX`

@@ -1,0 +1,312 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Boba House - How to Order</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Quicksand:wght@600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#817470",
+                        "inverse-surface": "#33302f",
+                        "on-primary-fixed": "#291710",
+                        "outline-variant": "#d3c3be",
+                        "on-surface": "#1e1b1a",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#e0c0b4",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#fff8f6",
+                        "secondary-container": "#f8dfc0",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface": "#fff8f6",
+                        "on-surface-variant": "#4f4441",
+                        "surface-container-highest": "#e8e1df",
+                        "tertiary-fixed": "#d9eaa3",
+                        "surface-container-low": "#f9f2f0",
+                        "primary-fixed-dim": "#e0c0b4",
+                        "primary": "#110402",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#261907",
+                        "surface-variant": "#e8e1df",
+                        "secondary-fixed": "#f8dfc0",
+                        "secondary-fixed-dim": "#dbc3a6",
+                        "tertiary-fixed-dim": "#bdce89",
+                        "secondary": "#6e5b44",
+                        "outline-warm": "#d3c3be",
+                        "tertiary": "#050900",
+                        "shadow-tint": "rgba(114, 89, 80, 0.1)",
+                        "on-background": "#1e1b1a",
+                        "surface-container-high": "#eee7e5",
+                        "surface-tint": "#725950",
+                        "on-tertiary-fixed-variant": "#3e4c16",
+                        "on-secondary-fixed-variant": "#54442e",
+                        "on-tertiary-container": "#7e8e50",
+                        "primary-container": "#2d1b14",
+                        "surface-dim": "#dfd9d7",
+                        "on-primary-container": "#9d8177",
+                        "inverse-on-surface": "#f6efed",
+                        "primary-fixed": "#fddbd0",
+                        "tertiary-container": "#1a2300",
+                        "on-surface-subtle": "#4f4441",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#161f00",
+                        "on-secondary-container": "#746149",
+                        "on-primary-fixed-variant": "#584239",
+                        "background": "#fff8f6",
+                        "surface-cream": "#fff8f6",
+                        "surface-container": "#f4ecea"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-desktop": "64px",
+                        "container-padding-mobile": "20px",
+                        "base": "8px",
+                        "section-gap": "48px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Quicksand"],
+                        "headline-lg": ["Quicksand"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "display-lg": ["Quicksand"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "label-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    },
+                    "boxShadow": {
+                        "boba": "0 10px 30px -5px rgba(114, 89, 80, 0.15), 0 4px 12px -2px rgba(114, 89, 80, 0.05)"
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-tint-subtle {
+            box-shadow: 0 4px 20px -2px rgba(114, 89, 80, 0.08);
+        }
+        .bento-card-hover {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bento-card-hover:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 40px -10px rgba(114, 89, 80, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-tint">
+<div class="flex items-center justify-between px-container-padding-mobile md:px-container-padding-desktop h-20 w-full max-w-7xl mx-auto">
+<div class="font-display-lg text-headline-lg md:text-display-lg text-primary tracking-tight cursor-pointer">Boba House</div>
+<nav class="hidden md:flex items-center gap-10">
+<a class="font-label-lg text-label-lg text-on-surface-subtle hover:text-primary hover:scale-105 transition-transform duration-200" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-on-surface-subtle hover:text-primary hover:scale-105 transition-transform duration-200" href="#">Menu</a>
+<a class="font-label-lg text-label-lg text-primary font-bold border-b-2 border-primary hover:scale-105 transition-transform duration-200" href="#">Orders</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-section-gap">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop py-section-gap">
+<div class="max-w-3xl">
+<h1 class="font-display-lg text-display-lg mb-4 text-primary">
+                    How to get your <span class="text-on-secondary-container">Boba Fix</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    We currently don’t offer direct online ordering through our website to ensure every cup is crafted with the utmost care. Here’s how you can enjoy Boba House at home.
+                </p>
+</div>
+</section>
+<!-- Bento Grid Section -->
+<section class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop mb-section-gap">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Order via Uber Eats -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-lg p-10 flex flex-col justify-between min-h-[400px] bento-card-hover border border-outline-variant/30">
+<div>
+<div class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full font-label-sm mb-6">
+<span class="material-symbols-outlined text-sm">delivery_dining</span>
+                            Delivery Available
+                        </div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Order via Uber Eats</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+                            Experience our artisanal brews delivered straight to your doorstep. We partner exclusively with Uber Eats to ensure fast and reliable delivery while maintaining the perfect temperature of your drinks.
+                        </p>
+</div>
+<div class="mt-12 flex items-end justify-between">
+<a class="bg-primary text-on-primary px-8 py-4 rounded-full font-label-lg flex items-center gap-3 transition-all hover:gap-4 shadow-boba" href="#">
+                            Go to Uber Eats
+                            <span class="material-symbols-outlined">open_in_new</span>
+</a>
+<!-- Decorative Boba SVG/Icon abstraction -->
+<div class="opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-9xl">bubble_chart</span>
+</div>
+</div>
+</div>
+<!-- Call & Hours Container -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<!-- Call to Order -->
+<div class="bg-secondary-container/40 rounded-lg p-8 flex items-center justify-between bento-card-hover group">
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-on-primary shadow-boba">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<p class="font-label-sm text-on-secondary-container uppercase tracking-wider mb-1">Call to Order</p>
+<p class="font-headline-md text-headline-md text-primary">(03) 63XX XXXX</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-2 transition-transform">chevron_right</span>
+</div>
+<!-- Store Hours -->
+<div class="bg-surface-container-high rounded-lg p-8 flex-grow bento-card-hover">
+<div class="flex items-center gap-3 mb-6 text-primary">
+<span class="material-symbols-outlined">schedule</span>
+<h3 class="font-headline-md text-headline-md">Store Hours</h3>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-3">
+<span class="font-body-md text-on-surface">Mon - Thu</span>
+<span class="font-label-lg text-primary">10:00 AM - 9:00 PM</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline-variant/30 pb-3">
+<span class="font-body-md text-on-surface">Fri - Sat</span>
+<span class="font-label-lg text-primary">10:00 AM - 10:30 PM</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-on-surface">Sunday</span>
+<span class="font-label-lg text-primary">11:00 AM - 8:00 PM</span>
+</div>
+</div>
+<div class="mt-8 p-4 bg-surface-container-lowest rounded-full flex items-center gap-3 text-on-surface-variant italic">
+<span class="material-symbols-outlined text-sm">info</span>
+<span class="text-xs">Last call for phone orders is 30 minutes before closing time.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- The Freshness Promise -->
+<section class="max-w-7xl mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="text-center mb-12">
+<h2 class="font-headline-lg text-headline-lg text-primary">The Freshness Promise</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Made to Order -->
+<div class="bg-surface-container-low p-8 rounded-lg text-center transition-all hover:bg-surface-container-highest group">
+<div class="w-16 h-16 bg-secondary-container/50 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl">coffee</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary mb-3">Made to Order</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Every tea is brewed fresh the moment your order arrives, capturing the peak aromatic notes of our premium leaves.
+                    </p>
+</div>
+<!-- Hand-crafted Pearls -->
+<div class="bg-surface-container-low p-8 rounded-lg text-center transition-all hover:bg-surface-container-highest group">
+<div class="w-16 h-16 bg-tertiary-fixed/30 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-tertiary-container text-3xl">cookie</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary mb-3">Hand-crafted Pearls</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Our boba pearls are made in-house daily with natural ingredients, ensuring that perfect chewy texture in every sip.
+                    </p>
+</div>
+<!-- Artisanal Quality -->
+<div class="bg-surface-container-low p-8 rounded-lg text-center transition-all hover:bg-surface-container-highest group">
+<div class="w-16 h-16 bg-primary-fixed/50 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-primary-fixed-variant text-3xl">nature_people</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary mb-3">Artisanal Quality</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Sourced directly from organic tea farms in Taiwan, our ingredients are selected for their purity and rich heritage.
+                    </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-container-padding-mobile md:px-container-padding-desktop bg-surface-container-low">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 w-full max-w-7xl mx-auto border-b border-outline-variant pb-12">
+<div>
+<div class="font-headline-md text-headline-md text-primary mb-2">Boba House</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Artisanal Brews &amp; Handcrafted Bites.</p>
+</div>
+<nav class="flex flex-wrap gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Store Locator</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+</nav>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined text-primary text-[20px]">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined text-primary text-[20px]">photo_camera</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined text-primary text-[20px]">video_library</span>
+</a>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 mt-8 w-full max-w-7xl mx-auto">
+<p class="font-label-sm text-label-sm text-on-surface-subtle">© 2024 Boba House Artisanal Brews</p>
+<p class="font-label-sm text-label-sm text-on-surface-subtle">Designed with love in Tasmania</p>
+</div>
+</footer>
+<!-- Floating CTA Bar (Mobile only) -->
+<div class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-sm z-50">
+<div class="bg-primary-container text-on-primary-container p-4 rounded-lg shadow-2xl flex items-center justify-between border border-primary-fixed/20 backdrop-blur-lg">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-on-primary-container text-primary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">phone_in_talk</span>
+</div>
+<div>
+<p class="text-[10px] uppercase font-bold tracking-widest opacity-70">Order by Phone</p>
+<p class="font-label-lg font-bold">(03) 63XX XXXX</p>
+</div>
+</div>
+<button class="bg-surface text-primary px-4 py-2 rounded-full font-label-sm font-bold shadow-sm">
+                Call Now
+            </button>
+</div>
+</div>
+
+
+</body></html>

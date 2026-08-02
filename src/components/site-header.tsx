@@ -18,7 +18,10 @@ export function SiteHeader() {
           <ul className="flex items-center gap-8">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <NavLink href={link.href}>{link.label}</NavLink>
+                {/* px-2 keeps short labels like "Home" past the 44px target */}
+                <NavLink href={link.href} className="px-2">
+                  {link.label}
+                </NavLink>
               </li>
             ))}
           </ul>

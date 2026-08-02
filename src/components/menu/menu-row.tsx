@@ -1,26 +1,25 @@
+import Image from "next/image";
 import { Plus } from "lucide-react";
 import { contact } from "@/content/site";
 import { formatPrice, type MenuItem } from "@/content/menu";
-import { ItemArt } from "@/lib/artwork";
+import { menuThumb } from "@/lib/media";
 
 /* DESIGN.md §4 — menu rows are border-top divided rows on the canvas, not
    cards. The trailing control is a link to Uber Eats, not a fake cart button. */
 
-export function MenuRow({
-  item,
-  categoryId,
-}: {
-  item: MenuItem;
-  categoryId: string;
-}) {
+export function MenuRow({ item }: { item: MenuItem }) {
+  const thumb = menuThumb(item.id, item.name);
+
   return (
     <li className="border-t border-hairline">
       <div className="flex items-center gap-4 py-5">
-        <ItemArt
-          name={item.name}
-          categoryId={categoryId}
-          tight
-          className="size-16 shrink-0 rounded-field"
+        <Image
+          src={thumb.src}
+          alt=""
+          width={thumb.width}
+          height={thumb.height}
+          sizes="64px"
+          className="size-16 shrink-0 rounded-field bg-band object-cover"
         />
 
         <div className="min-w-0 flex-1">

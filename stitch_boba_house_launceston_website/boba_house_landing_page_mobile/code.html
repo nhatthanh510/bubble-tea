@@ -1,0 +1,300 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Boba House | Artisanal Boba &amp; Bites</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Shared Components Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#4f4441",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#fddbd0",
+                    "tertiary-fixed-dim": "#bdce89",
+                    "error": "#ba1a1a",
+                    "primary-container": "#2d1b14",
+                    "shadow-tint": "rgba(114, 89, 80, 0.1)",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f9f2f0",
+                    "outline": "#817470",
+                    "on-background": "#1e1b1a",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#9d8177",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#eee7e5",
+                    "tertiary": "#050900",
+                    "secondary-container": "#f8dfc0",
+                    "outline-warm": "#d3c3be",
+                    "primary-fixed-dim": "#e0c0b4",
+                    "on-primary-fixed": "#291710",
+                    "inverse-on-surface": "#f6efed",
+                    "surface-cream": "#fff8f6",
+                    "on-secondary-fixed-variant": "#54442e",
+                    "tertiary-fixed": "#d9eaa3",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#f8dfc0",
+                    "on-surface": "#1e1b1a",
+                    "background": "#fff8f6",
+                    "secondary": "#6e5b44",
+                    "on-secondary-container": "#746149",
+                    "on-surface-subtle": "#4f4441",
+                    "surface-bright": "#fff8f6",
+                    "on-tertiary-fixed": "#161f00",
+                    "secondary-fixed-dim": "#dbc3a6",
+                    "surface-tint": "#725950",
+                    "inverse-primary": "#e0c0b4",
+                    "surface-dim": "#dfd9d7",
+                    "inverse-surface": "#33302f",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#f4ecea",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#584239",
+                    "tertiary-container": "#1a2300",
+                    "surface": "#fff8f6",
+                    "on-tertiary-fixed-variant": "#3e4c16",
+                    "outline-variant": "#d3c3be",
+                    "primary": "#110402",
+                    "surface-container-highest": "#e8e1df",
+                    "surface-variant": "#e8e1df",
+                    "on-secondary-fixed": "#261907",
+                    "on-tertiary-container": "#7e8e50"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-mobile": "20px",
+                    "gutter": "16px",
+                    "container-padding-desktop": "64px",
+                    "section-gap": "48px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Quicksand"],
+                    "label-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Quicksand"],
+                    "headline-lg-mobile": ["Quicksand"],
+                    "display-lg": ["Quicksand"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .boba-shadow {
+        box-shadow: 0 4px 20px rgba(114, 89, 80, 0.1);
+      }
+      .boba-shadow-hover:hover {
+        box-shadow: 0 8px 30px rgba(114, 89, 80, 0.15);
+      }
+      /* Custom scrollbar for gallery */
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 dark:bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm shadow-shadow-tint flex items-center justify-between px-container-padding-mobile h-16 w-full">
+<button class="text-primary hover:scale-105 transition-transform duration-200 active:scale-95 transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed">Boba House</h1>
+
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative w-full px-container-padding-mobile pt-base">
+<div class="relative overflow-hidden rounded-lg aspect-[4/5] w-full flex flex-col justify-end p-8 boba-shadow">
+<div class="absolute inset-0 z-0 bg-cover bg-center" data-alt="A premium close-up of a refreshing brown sugar milk tea with large, glossy tapioca pearls at the bottom, paired with golden-brown Taiwanese popcorn chicken in a stylish ceramic bowl. The lighting is soft and warm, capturing the condensation on the glass and the crisp texture of the snack. Set in a modern, organic-style cafe with light wood surfaces and cream-toned accents. High-end lifestyle photography style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCWBg7LvnsaSEq5k9itdXlqlyNheMeAPMy-4LTJkP-tCacEdk6KZNA8v_cIs0SWMvihLzsKQMmhbLyOCu2atNWn95ZVmyTwWT4EVJQIlibcnc8ibaSjGuemLAvWh1uHLXMNmYu0quWUQgkMTQPigao3PCq0IRRSPKcXZhDKvJefW12Lg5E6NQyexQFO1HWOwfpSh34gsH4qa2rmzhHfxIq7semongMBGiFKaNc-CKn7GfBjxyKu_NkIYg')">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+<div class="relative z-20 text-white space-y-4">
+<h2 class="font-display-lg text-display-lg leading-tight">Boba &amp; Bites: The Perfect Pair</h2>
+<p class="font-body-md text-white/90">Artisanal teas meeting hand-crafted snacks for your daily escape.</p>
+<button class="bg-primary text-on-primary font-label-lg px-8 py-4 rounded-full w-fit hover:scale-105 active:scale-95 transition-all">How to Order</button>
+</div>
+</div>
+</section>
+<!-- Why Boba House Section -->
+<section class="mt-section-gap px-container-padding-mobile space-y-gutter">
+<div class="space-y-2">
+<p class="text-secondary font-label-lg uppercase tracking-widest">Our Philosophy</p>
+<h3 class="font-headline-lg text-headline-lg">Why Boba House</h3>
+</div>
+<div class="grid grid-cols-1 gap-gutter">
+<!-- Premium Ingredients -->
+<div class="bg-surface-container-lowest p-6 rounded-lg boba-shadow boba-shadow-hover transition-all space-y-4 border border-outline-variant/10">
+<div class="bg-primary-fixed text-on-primary-fixed w-12 h-12 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<h4 class="font-headline-md text-headline-md">Premium Ingredients</h4>
+<p class="text-on-surface-variant font-body-md">We source hand-picked loose leaf teas and organic milk to ensure every sip is a testament to quality.</p>
+</div>
+<!-- Authentic Snacks -->
+<div class="bg-surface-container-lowest p-6 rounded-lg boba-shadow boba-shadow-hover transition-all space-y-4 border border-outline-variant/10">
+<div class="bg-secondary-fixed text-on-secondary-fixed w-12 h-12 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">fastfood</span>
+</div>
+<h4 class="font-headline-md text-headline-md">Authentic Snacks</h4>
+<p class="text-on-surface-variant font-body-md">From crispy popcorn chicken to honey-glazed toast, our bites are crafted to complement your favorite tea.</p>
+</div>
+<!-- Community Space -->
+<div class="bg-surface-container-lowest p-6 rounded-lg boba-shadow boba-shadow-hover transition-all space-y-4 border border-outline-variant/10">
+<div class="bg-tertiary-fixed text-on-tertiary-fixed w-12 h-12 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<h4 class="font-headline-md text-headline-md">Community Space</h4>
+<p class="text-on-surface-variant font-body-md">Designed as an urban oasis, our house is where conversations flourish and memories are stirred.</p>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="mt-section-gap space-y-gutter">
+<div class="px-container-padding-mobile flex justify-between items-end">
+<h3 class="font-headline-lg text-headline-lg">Inside Our House</h3>
+<span class="text-primary font-label-sm border-b border-primary">View All</span>
+</div>
+<div class="flex overflow-x-auto gap-4 px-container-padding-mobile hide-scrollbar snap-x">
+<div class="snap-center shrink-0 w-72 h-96 rounded-lg overflow-hidden boba-shadow relative">
+<img class="w-full h-full object-cover" data-alt="A wide view of the interior of Boba House, featuring warm wood textures, cream-colored walls, and large floor-to-ceiling windows letting in soft natural light. There are cozy seating nooks with organic-shaped tables and a minimalist counter area. The atmosphere is peaceful, artistic, and welcoming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-N8vdsae6ZH646MvhDDxdZG3w0BE5pyh4kHsR_omZExqFFVIawxM9sOzdgBUgu8OlQBIqzA3kvapvAgxUoQdC4xgQhEJsB2HrQFrRTsewEirHtEe0FpIzTXcIxnRcglIw2gIAnH-LtQEogGnLTso6VhlTMFGvMYIbG0Lcl2VxO1zLj1R4h3moykRdlwv7l46W6BxcGhHd6JRBAiQBtvjSvZDABJ0y4_RTIGnUM0MUVIm0aj8hPXBZoQ">
+<div class="absolute bottom-4 left-4">
+<span class="bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1 rounded-full text-label-sm font-label-sm">The Lounge</span>
+</div>
+</div>
+<div class="snap-center shrink-0 w-72 h-96 rounded-lg overflow-hidden boba-shadow relative">
+<img class="w-full h-full object-cover" data-alt="A vertical close-up of a barista expertly hand-shaking a colorful fruit tea in a transparent shaker. Splashes of vibrant orange and red tea are visible inside. The background is a sleek, modern stainless steel and wood kitchen setup. The lighting is dynamic, highlighting the motion and freshness of the drink." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC8vC6edzgQeZziKrIQu9jUsINh4LuKT0etuu_jBfVISB06rLZ2afDFU7JLAz1zEo_LtnnSiqBFbme16xSqyewoKfaO2toco5x39zeUiSr9lHIqvSK9osz7jyfQURwdi-uDNE2SgS75siJpLJBUbNAcQ-OFd9F6ZVAdpTl25Dnw0Js05hZW_M_aQ0M04OtTcD0SmXCRRxRGtZljfR-a3PKpVb2fDyEyCWfHMHpkKC_i3Ux8KoWk5Uc9g">
+<div class="absolute bottom-4 left-4">
+<span class="bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1 rounded-full text-label-sm font-label-sm">Hand-Crafted</span>
+</div>
+</div>
+<div class="snap-center shrink-0 w-72 h-96 rounded-lg overflow-hidden boba-shadow relative">
+<img class="w-full h-full object-cover" data-alt="A flat-lay photograph of a variety of boba teas and snacks on a light marble table. Included is a brown sugar pearl milk tea, a vibrant matcha latte with foam, a bowl of crispy popcorn chicken with basil leaves, and a slice of thick honey toast. The composition is clean, aesthetic, and emphasizes the organic textures of the food." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxpBSn5L8t6Swb_neKmUPVX1M0l3i4EynxTkIRPXpM24gprF7lFmqLCv5PxwKQp9CuwfazzuC03IUFQKDD4e-upriRwyLASvMloaKjs8umTIuCZfM-UVtqLCKQfWpmFPYAwTRBvpFjdpge82GDy0eN2t7ueRguOuIZVFJTuv5ZYzgLQbUD5Jtu9s5kjw90Of3YjVnoWvb4OSVl_6dah1Tr7oa94WtdjWEQ61uhuIeRlELbG_wCQnUh6A">
+<div class="absolute bottom-4 left-4">
+<span class="bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1 rounded-full text-label-sm font-label-sm">The Menu</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Visit Our House Section -->
+<section class="mt-section-gap px-container-padding-mobile pb-section-gap">
+<div class="bg-surface-container p-8 rounded-xl space-y-8 boba-shadow">
+<div class="space-y-2">
+<h3 class="font-headline-lg text-headline-lg">Visit Our House</h3>
+<p class="text-on-surface-variant font-body-md">Find us at the corner of comfort and refreshment.</p>
+</div>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="bg-primary text-on-primary w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<p class="font-label-lg">Location</p>
+<p class="text-on-surface-variant font-body-md">123 Artisanal Way, Tea District<br>San Francisco, CA 94103</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="bg-primary text-on-primary w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="font-label-lg">Hours</p>
+<p class="text-on-surface-variant font-body-md">Mon - Thu: 11:00 AM - 9:00 PM<br>Fri - Sun: 10:00 AM - 10:00 PM</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="bg-primary text-on-primary w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<p class="font-label-lg">Contact</p>
+<p class="text-on-surface-variant font-body-md">hello@bobahouse.com<br>(555) 123-4567</p>
+</div>
+</div>
+</div>
+<div class="pt-4">
+<div class="w-full h-48 rounded-lg overflow-hidden boba-shadow bg-surface-container-high relative">
+<div class="absolute inset-0 w-full h-full grayscale opacity-50 bg-cover bg-center" data-location="San Francisco" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJ37lZ8pg-Na4NwsitLPicgb89YwvVFUdWP4X6yOLQ7UY8VrZMSTJ7YPaIlsJmMEUzEjhWZ3zTRtoQlAeLsXLfypPbqqnSuLmNBGEw8HM-RnwpxCM11amVrxez7n1sxrQx5pca9fBgWu96nbX82VLOHQ4tdeLeajRY2APXBvyRlWfQUxS7YtLO9hyNo3hgYsbm_lKf9PybC5ye-ZJo0ShlPMAksWdi3ni_pJ70cXsITCXoI1ZpgLDOmw')"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="bg-surface text-primary px-4 py-2 rounded-full font-label-sm shadow-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">directions</span>
+                                Get Directions
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-section-gap flex flex-col items-center gap-base px-container-padding-mobile py-8 text-center bg-surface-container-low dark:bg-surface-container-lowest">
+<h2 class="font-headline-md text-headline-md text-primary">Boba House</h2>
+<p class="font-body-md text-on-surface-variant">© 2024 Boba House. Crafted with love.</p>
+<div class="flex gap-4 mt-2">
+<a class="text-on-surface-subtle font-body-md hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-on-surface-subtle font-body-md hover:text-primary transition-colors" href="#">Terms</a>
+<a class="text-on-surface-subtle font-body-md hover:text-primary transition-colors" href="#">Feedback</a>
+</div>
+</footer>
+<!-- Bottom Navigation Bar -->
+
+<script>
+        // Micro-interaction for gallery snap
+        const gallery = document.querySelector('.hide-scrollbar');
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        gallery.addEventListener('mousedown', (e) => {
+            isDown = true;
+            gallery.classList.add('cursor-grabbing');
+            startX = e.pageX - gallery.offsetLeft;
+            scrollLeft = gallery.scrollLeft;
+        });
+        gallery.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+        gallery.addEventListener('mouseup', () => {
+            isDown = false;
+            gallery.classList.remove('cursor-grabbing');
+        });
+        gallery.addEventListener('mousemove', (e) => {
+            if(!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - gallery.offsetLeft;
+            const walk = (x - startX) * 2;
+            gallery.scrollLeft = scrollLeft - walk;
+        });
+    </script>
+
+
+</body></html>

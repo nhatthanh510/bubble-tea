@@ -1,30 +1,29 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { ArrowRight, Clock, Mail, MapPin, Phone, ShoppingBag } from "lucide-react";
 import { AnchorButton } from "@/components/ui/button";
 import { IconMedallion } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { ExternalLinks } from "@/components/external-links";
+import { StoreMap } from "@/components/store-map";
 import { contact, location, openingHours, site } from "@/content/site";
 import { gallery, hero, values, visit, whyBobaHouse } from "@/content/landing";
-import {
-  CupRowScene,
-  DrinkArt,
-  IngredientsScene,
-  InteriorScene,
-  MapArt,
-  SnackScene,
-} from "@/lib/artwork";
+import { media } from "@/lib/media";
+import { JsonLd, breadcrumbJsonLd, restaurantJsonLd } from "@/lib/structured-data";
 
-/** Scene key → component, so content stays data and rendering stays here. */
-const scenes = {
-  ingredients: IngredientsScene,
-  snacks: SnackScene,
-  interior: InteriorScene,
+/** Scene key → photograph, so content stays data and rendering stays here. */
+const scenePhotos = {
+  ingredients: media.whyIngredients,
+  snacks: media.whySnacks,
+  interior: media.whyCommunity,
 } as const;
 
 export default function LandingPage() {
   return (
     <>
+      <JsonLd data={restaurantJsonLd()} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }])} />
       <Hero />
       <WhyBobaHouse />
       <ShopGallery />
@@ -35,8 +34,7 @@ export default function LandingPage() {
 }
 
 /* ── Hero ─────────────────────────────────────────────────────────────────
-   DESIGN.md §5 — asymmetric split, copy column narrower than the image.
-   DESIGN.md §8 #5 — inline image typography inside the headline.            */
+   DESIGN.md §5 — asymmetric split, copy column narrower than the image.      */
 
 function Hero() {
   return (
@@ -49,17 +47,12 @@ function Hero() {
             </p>
           </Reveal>
 
+          {/* DESIGN.md §8 #5 reversed: the inline headline image pushed
+              "& Bites:" onto its own line at most widths, so the headline read
+              as three ragged lines. Two clean lines beat the flourish. */}
           <Reveal index={1}>
-            <h1 className="mt-6 text-display font-bold text-ink">
-              Boba
-              <span className="mx-3 hidden align-middle md:inline-block">
-                <DrinkArt
-                  name="brown sugar"
-                  vessel="milk"
-                  className="size-[0.78em] rounded-[0.28em] align-middle"
-                />
-              </span>
-              &amp; Bites:
+            <h1 className="mt-6 text-display font-bold text-balance text-ink">
+              {hero.headline}
               <br />
               <span className="font-editorial font-normal text-mocha">
                 {hero.headlineEditorial}
@@ -67,22 +60,13 @@ function Hero() {
             </h1>
           </Reveal>
 
-          {/* Under 768px the inline image drops below the headline. */}
-          <Reveal index={2} className="mt-5 md:hidden">
-            <DrinkArt
-              name="brown sugar"
-              vessel="milk"
-              className="size-16 rounded-2xl"
-            />
-          </Reveal>
-
-          <Reveal index={3}>
+          <Reveal index={2}>
             <p className="mt-6 max-w-[52ch] text-[1.0625rem] leading-[1.65] text-cocoa">
               {hero.body}
             </p>
           </Reveal>
 
-          <Reveal index={4}>
+          <Reveal index={3}>
             <div className="mt-9 flex flex-wrap gap-3">
               <AnchorButton
                 href={contact.uberEatsHref}
@@ -103,7 +87,15 @@ function Hero() {
         <Reveal index={2} className="lg:justify-self-end">
           {/* §6 — the single perpetual micro-loop on the page. */}
           <div className="hero-drift">
-            <CupRowScene className="aspect-[4/3] w-full rounded-card shadow-[var(--shadow-lift)]" />
+            <Image
+              src={media.heroCups.src}
+              alt={media.heroCups.alt}
+              width={media.heroCups.width}
+              height={media.heroCups.height}
+              priority
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="aspect-video w-full rounded-card bg-band object-cover shadow-[var(--shadow-lift)]"
+            />
           </div>
         </Reveal>
       </div>
@@ -124,33 +116,46 @@ function WhyBobaHouse() {
       <div className="container-page">
         <SectionHeading id="why-heading" title="Why Boba House?" />
 
-        <div className="mt-14 flex flex-col gap-14 lg:gap-16">
+        <div className="mt-12 flex flex-col gap-12 lg:gap-14">
           {whyBobaHouse.map((entry, index) => {
-            const Scene = scenes[entry.scene];
+            const shot = scenePhotos[entry.scene];
             return (
               <Reveal
                 key={entry.title}
                 index={index}
-                className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
+                className="grid items-center gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14"
               >
-                <div className={entry.side === "left" ? "lg:order-2" : undefined}>
+                <div
+                  className={
+                    entry.side === "left" ? "lg:order-2 lg:pl-4" : "lg:pr-4"
+                  }
+                >
                   <IconMedallion name={entry.icon} />
-                  <h3 className="mt-5 text-card-title font-semibold text-ink">
+                  <h3 className="mt-4 text-card-title font-semibold text-ink">
                     {entry.title}
                   </h3>
-                  <p className="mt-3 max-w-[52ch] leading-[1.65] text-cocoa">
+                  <p className="mt-2 max-w-[46ch] leading-[1.6] text-cocoa">
                     {entry.body}
                   </p>
                 </div>
 
-                <Scene
+                <div
                   className={[
-                    "aspect-[16/10] max-h-80 w-full rounded-card",
+                    "overflow-hidden rounded-card",
                     entry.side === "left" ? "lg:order-1" : undefined,
                   ]
                     .filter(Boolean)
                     .join(" ")}
-                />
+                >
+                  <Image
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={shot.width}
+                    height={shot.height}
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="aspect-[3/2] max-h-72 w-full bg-band object-cover transition-transform duration-500 ease-[var(--ease-spring)] hover:scale-[1.03]"
+                  />
+                </div>
               </Reveal>
             );
           })}
@@ -191,7 +196,14 @@ function ShopGallery() {
             to the combined height of the two stacked images. */}
         <div className="mt-12 grid gap-5 lg:h-[32rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <Reveal className="relative overflow-hidden rounded-card lg:h-full">
-            <CupRowScene className="aspect-[4/3] w-full lg:aspect-auto lg:h-full" />
+            <Image
+              src={media.galleryFeature.src}
+              alt={media.galleryFeature.alt}
+              width={media.galleryFeature.width}
+              height={media.galleryFeature.height}
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              className="aspect-[4/3] w-full bg-band object-cover lg:h-full"
+            />
             {/* §4 — caption chip sits inside the padding box, not over the subject. */}
             <span className="absolute bottom-4 left-4 rounded-full bg-card/95 px-3 py-1.5 text-[0.875rem] font-medium text-ink">
               {gallery.featureCaption}
@@ -199,13 +211,20 @@ function ShopGallery() {
           </Reveal>
 
           <div className="grid gap-5 lg:h-full lg:grid-rows-2">
-            {[SnackScene, InteriorScene].map((Scene, index) => (
+            {[media.gallerySnacks, media.galleryInterior].map((shot, index) => (
               <Reveal
-                key={index}
+                key={shot.src}
                 index={index + 1}
                 className="overflow-hidden rounded-card lg:min-h-0"
               >
-                <Scene className="aspect-[8/5] w-full lg:aspect-auto lg:h-full" />
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="aspect-[8/5] w-full bg-band object-cover transition-transform duration-500 ease-[var(--ease-spring)] hover:scale-[1.03] lg:h-full"
+                />
               </Reveal>
             ))}
           </div>
@@ -220,33 +239,36 @@ function ShopGallery() {
    on border-top dividers so it reads differently from the zig-zag above.     */
 
 function Values() {
-  const offsets = ["lg:mt-0", "lg:mt-12", "lg:mt-24"];
-
   return (
     <section
       aria-label="What we stand for"
-      className="bg-band py-(--spacing-section)"
+      className="bg-band pb-(--spacing-section)"
     >
-      <div className="container-page grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      {/* Unequal columns keep this off the banned three-equal-card grid without
+          the staircase offsets, which just read as broken alignment. */}
+      <div className="container-page grid gap-x-10 gap-y-10 border-t border-hairline pt-12 sm:grid-cols-2 lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-x-16">
         {values.map((value, index) => (
           <Reveal
             key={value.title}
             index={index}
             className={[
-              "border-t border-hairline pt-8",
-              offsets[index],
-              index === 2 ? "md:col-span-2 lg:col-span-1" : undefined,
+              "flex gap-4",
+              index === 2 ? "sm:col-span-2 lg:col-span-1" : undefined,
             ]
               .filter(Boolean)
               .join(" ")}
           >
-            <IconMedallion name={value.icon} />
-            <h3 className="mt-5 text-card-title font-semibold text-ink">
-              {value.title}
-            </h3>
-            <p className="mt-3 max-w-[46ch] leading-[1.65] text-cocoa">
-              {value.body}
-            </p>
+            <span className="shrink-0">
+              <IconMedallion name={value.icon} />
+            </span>
+            <div>
+              <h3 className="text-card-title font-semibold text-ink">
+                {value.title}
+              </h3>
+              <p className="mt-2 max-w-[42ch] leading-[1.6] text-cocoa">
+                {value.body}
+              </p>
+            </div>
           </Reveal>
         ))}
       </div>
@@ -325,9 +347,18 @@ function VisitOurHouse() {
               >
                 {visit.ctaLabel}
               </AnchorButton>
+
+              {/* Same three destinations as the footer, reachable without
+                  scrolling to the bottom of the page. */}
+              <div className="mt-8 border-t border-hairline pt-6">
+                <h3 className="text-meta font-medium text-cocoa uppercase">
+                  Find us elsewhere
+                </h3>
+                <ExternalLinks tone="card" className="mt-3" />
+              </div>
             </div>
 
-            <MapArt className="h-full min-h-64 w-full" />
+            <StoreMap className="min-h-72 w-full lg:h-full" />
           </div>
         </Reveal>
       </div>

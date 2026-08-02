@@ -30,7 +30,7 @@ export function Reveal({
       // Disarm the CSS gate rather than setting state: without an observer
       // nothing would ever flip data-visible, and every .reveal would stay at
       // opacity 0. Dropping the class makes the whole page render plainly.
-      document.documentElement.classList.remove("js-reveal");
+      document.documentElement.removeAttribute("data-js-reveal");
       return;
     }
 

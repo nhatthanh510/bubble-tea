@@ -1,0 +1,297 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Boba House - Menu</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Quicksand:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#4f4441",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#fddbd0",
+                    "tertiary-fixed-dim": "#bdce89",
+                    "error": "#ba1a1a",
+                    "primary-container": "#2d1b14",
+                    "shadow-tint": "rgba(114, 89, 80, 0.1)",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f9f2f0",
+                    "outline": "#817470",
+                    "on-background": "#1e1b1a",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#9d8177",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#eee7e5",
+                    "tertiary": "#050900",
+                    "secondary-container": "#f8dfc0",
+                    "outline-warm": "#d3c3be",
+                    "primary-fixed-dim": "#e0c0b4",
+                    "on-primary-fixed": "#291710",
+                    "inverse-on-surface": "#f6efed",
+                    "surface-cream": "#fff8f6",
+                    "on-secondary-fixed-variant": "#54442e",
+                    "tertiary-fixed": "#d9eaa3",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#f8dfc0",
+                    "on-surface": "#1e1b1a",
+                    "background": "#fff8f6",
+                    "secondary": "#6e5b44",
+                    "on-secondary-container": "#746149",
+                    "on-surface-subtle": "#4f4441",
+                    "surface-bright": "#fff8f6",
+                    "on-tertiary-fixed": "#161f00",
+                    "secondary-fixed-dim": "#dbc3a6",
+                    "surface-tint": "#725950",
+                    "inverse-primary": "#e0c0b4",
+                    "surface-dim": "#dfd9d7",
+                    "inverse-surface": "#33302f",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#f4ecea",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#584239",
+                    "tertiary-container": "#1a2300",
+                    "surface": "#fff8f6",
+                    "on-tertiary-fixed-variant": "#3e4c16",
+                    "outline-variant": "#d3c3be",
+                    "primary": "#110402",
+                    "surface-container-highest": "#e8e1df",
+                    "surface-variant": "#e8e1df",
+                    "on-secondary-fixed": "#261907",
+                    "on-tertiary-container": "#7e8e50"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-mobile": "20px",
+                    "gutter": "16px",
+                    "container-padding-desktop": "64px",
+                    "section-gap": "48px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Quicksand"],
+                    "label-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Quicksand"],
+                    "headline-lg-mobile": ["Quicksand"],
+                    "display-lg": ["Quicksand"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .boba-shadow {
+            box-shadow: 0 4px 12px rgba(114, 89, 80, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 dark:bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm shadow-shadow-tint flex items-center justify-between px-container-padding-mobile h-16 w-full"><button class="text-primary hover:scale-105 transition-transform duration-200 active:scale-95 transition-all">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed">Boba House</h1></header>
+<main class="pt-20 pb-8">
+<!-- Category Filters -->
+<div class="sticky top-16 z-40 bg-surface/90 backdrop-blur-md py-4 overflow-x-auto hide-scrollbar flex gap-3 px-container-padding-mobile no-wrap">
+<button class="whitespace-nowrap px-6 py-2 rounded-full font-label-lg text-label-lg bg-primary text-on-primary transition-all duration-200">All</button>
+
+
+
+
+</div>
+<!-- Menu Content -->
+<div class="px-container-padding-mobile flex flex-col gap-gutter">
+<!-- Category Section -->
+<div class="mt-4">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Most Popular</h2>
+<div class="grid grid-cols-1 gap-gutter">
+<!-- Menu Item Card -->
+<div class="flex bg-surface-container-lowest rounded-lg p-3 boba-shadow hover:scale-[1.02] transition-transform duration-300">
+<div class="relative w-24 h-24 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-DEFAULT" data-alt="A premium classic brown sugar milk tea with thick marble-like syrup tiger stripes on the inside of the glass. The drink is topped with creamy foam and served in a rounded takeaway cup, set against a soft, warm aesthetic background with natural morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbFSIhJUxmPCpYH6LYQTiXKtoobh4DDcPIIL__8t1ctWvxOTey8sNZYiYE3kUzzU4X8gMzaFRHwlK38LRM-YXHZjpTaUP0QbYAYB98HPHmwRtPgY3Jqmi-ec_RCdagxFiHdVH_ypxHogyfB2vfWzkGwEXcLSxxH8OiFuTe5YU6HP-WSsDa3LxuYpUBXubE80vd_eT_XyKDb45sTUd7RVhLA2q5aTjcCFyolMe2-WvAPwrs5Txznq_I1w">
+<span class="absolute -top-1 -left-1 bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full font-label-sm text-label-sm shadow-sm">Best Seller</span>
+</div>
+<div class="ml-4 flex flex-col justify-between py-1 flex-grow">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface leading-tight">Brown Sugar Tiger</h3>
+<p class="text-on-surface-variant font-body-md text-sm mt-1 line-clamp-2">Artisanal brown sugar boba with organic whole milk and cream.</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary">$6.25</span>
+
+</div>
+</div>
+</div>
+<!-- Menu Item Card -->
+<div class="flex bg-surface-container-lowest rounded-lg p-3 boba-shadow hover:scale-[1.02] transition-transform duration-300">
+<div class="w-24 h-24 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-DEFAULT" data-alt="A refreshing strawberry fruit tea filled with real sliced berries and pieces of translucent lychee jelly. The drink is a vibrant pink hue, condensation dripping down the clear cup, styled in a bright, airy setting that evokes a feeling of summer refreshment and handcrafted quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAji0KFhZfuEFx90lArC-S5QsRTZRNbR81iifWH9IV3zAb3qMTGlV0lzsS3-ltJz7epGpE6P1ZFCidoNrjRcClsEiCwaqFNvPFa6h4QjDBxCzQGmosY57GhH1t3oS2T490TysuXNsyfDO2VuU9fgqHhMkDnnEi5HQvFUSzo4vgnrrdcchL3XovLWMzeLRdoUG77JIsQtwbq3Bwuki3L8T6kcfTVH-sqYwjLoFzpq2CyBBnyIQ0reDEaAw">
+</div>
+<div class="ml-4 flex flex-col justify-between py-1 flex-grow">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface leading-tight">Strawberry Lychee</h3>
+<p class="text-on-surface-variant font-body-md text-sm mt-1 line-clamp-2">Fresh strawberries and lychee jelly in jasmine green tea.</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary">$5.75</span>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category Section -->
+<div class="mt-8">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Milk Teas</h2>
+<div class="grid grid-cols-1 gap-gutter">
+<!-- Menu Item Card -->
+<div class="flex bg-surface-container-lowest rounded-lg p-3 boba-shadow hover:scale-[1.02] transition-transform duration-300">
+<div class="w-24 h-24 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-DEFAULT" data-alt="A classic dark roast oolong milk tea with a layer of smooth golden honey boba at the bottom. The liquid is a rich tan color, suggesting deep earthy flavors, served in a sleek minimalist cup against a clean wood-textured background with warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ-Ma9GNvleh6G3m11iKJOwv-sH97IO6Ot2alhSDPueMGi66gkOgGJESEXlKAw7SHeyfjsKZEJPLPfcHBANzzrKT_dCKRg6uA0Rl5-fK5QMNaeV6AsCx9jU1cjChhKvSKQ0kNyrwIL7j-AeSLKJlFpkHfnn2pYkT5zI3YLaBAjtpXR4ziSh9RK_mwsqtettw-5IRaFscIJNo_1c--zow1IxEwl0TL8KkWx6mTCNItCW1zi16_w2sPbDg">
+</div>
+<div class="ml-4 flex flex-col justify-between py-1 flex-grow">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface leading-tight">Oolong Milk Tea</h3>
+<p class="text-on-surface-variant font-body-md text-sm mt-1 line-clamp-2">House-blend charcoal oolong with a rich, silky finish.</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary">$5.50</span>
+
+</div>
+</div>
+</div>
+<!-- Menu Item Card -->
+<div class="flex bg-surface-container-lowest rounded-lg p-3 boba-shadow hover:scale-[1.02] transition-transform duration-300">
+<div class="relative w-24 h-24 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-DEFAULT" data-alt="A high-quality lavender taro milk tea featuring a distinct soft purple color and creamy texture. The drink is garnished with a small sprig of fresh lavender, highlighting its artisanal and floral qualities in a modern, light-filled cafe setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMhWM6DAqjLPwf8UnASrL4Ld4MLSougrZ4p26DjsyVbTRaVaobkqeOqPMCLfKS7cK8UU93fOpdvEawz2ZFjyqR7fTok4sZgrX9nvnbzpKjFmTkI0nZPXLwzrB3kZSUbjnH7QVZTTh_A3BHIbmRFpyOFANT9EaB_MeOHfLvoNCoLl0mpLThnxQYvf8EqOI0JjXLGFswddgdA05y7i5AWwNaJDqDgIjE4lvMCSV14Qtr4l_prhztJt0nSw">
+<span class="absolute -top-1 -left-1 bg-secondary text-on-secondary px-2 py-0.5 rounded-full font-label-sm text-label-sm shadow-sm">Staff Pick</span>
+</div>
+<div class="ml-4 flex flex-col justify-between py-1 flex-grow">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface leading-tight">Taro Lavender</h3>
+<p class="text-on-surface-variant font-body-md text-sm mt-1 line-clamp-2">Real taro root blended with organic lavender blossoms.</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary">$6.50</span>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category Section -->
+<div class="mt-8">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Snacks</h2>
+<div class="grid grid-cols-1 gap-gutter">
+<div class="flex bg-surface-container-lowest rounded-lg p-3 boba-shadow hover:scale-[1.02] transition-transform duration-300">
+<div class="w-24 h-24 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-DEFAULT" data-alt="Golden brown crispy popcorn chicken served in a rustic paper bag with fresh basil leaves. The lighting is warm and inviting, showing the crispy texture and savory seasoning, styled in a warm organic aesthetic consistent with a boutique boba cafe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrEqbDW3_xlM-FK5N6MgOES48sgkM32EyfpXw8S34QDOcVZlUZAB9jUTsBWYaBGRQSeLh5GveW9sRWpe99N0BPYUa6Me4_Gbxl6cS1p8hL4r_g3R9uhnvnfxbKtPjTSIYFS4M5UGpXcbtLFGgDE-3eWjZekdNi5xy5tnNqAh2PPaWUy358DiUh7PjHclwu_QrEIXCeVbDieg2VRWUOvhrQdekvSn11myxMWXHe6ZpBzVbEyoThcOnhWw">
+</div>
+<div class="ml-4 flex flex-col justify-between py-1 flex-grow">
+<div>
+<h3 class="font-headline-md text-body-lg text-on-surface leading-tight">Popcorn Chicken</h3>
+<p class="text-on-surface-variant font-body-md text-sm mt-1 line-clamp-2">Taiwanese style crispy chicken with basil and spice.</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-bold text-primary">$7.95</span>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Contextual FAB / Order Bar) -->
+
+<!-- BottomNavBar -->
+
+<!-- Footer -->
+<footer class="w-full mt-section-gap flex flex-col items-center gap-base px-container-padding-mobile py-8 text-center bg-surface-container-low mb-8">
+<div class="font-headline-md text-headline-md text-primary">Boba House</div>
+<div class="flex gap-4 my-2">
+<a class="flex items-center gap-2 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full font-label-lg transition-transform active:scale-95" href="tel:+1234567890">
+<span class="material-symbols-outlined text-lg">call</span>
+                Call to Order
+            </a>
+<a class="flex items-center gap-2 px-4 py-2 bg-secondary text-on-secondary rounded-full font-label-lg transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined text-lg">electric_moped</span>
+                Uber Eats
+            </a>
+</div>
+<div class="flex gap-4 text-on-surface-subtle font-body-md">
+<a class="hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms</a>
+<a class="hover:text-primary transition-colors" href="#">Feedback</a>
+</div>
+<p class="text-on-surface-subtle font-body-md mt-2">© 2024 Boba House. Crafted with love.</p>
+</footer>
+<script>
+        // Simple Micro-interaction for Category Filters
+        const filters = document.querySelectorAll('.hide-scrollbar button');
+        filters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                filters.forEach(f => {
+                    f.classList.remove('bg-primary', 'text-on-primary');
+                    f.classList.add('bg-secondary-container', 'text-on-secondary-container');
+                });
+                filter.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+                filter.classList.add('bg-primary', 'text-on-primary');
+                
+                // Add haptic-like scale effect
+                filter.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    filter.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+
+        // Sticky observer for action bar elevation
+        const actionBar = document.querySelector('.fixed.bottom-24');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                actionBar.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                // Keep it visible as per prompt's "clearly visible" CTA requirement
+            }
+        });
+    </script>
+
+
+</body></html>

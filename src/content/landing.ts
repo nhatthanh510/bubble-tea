@@ -21,7 +21,9 @@ export const whyBobaHouse = [
   {
     icon: "utensils",
     title: "Authentic Snacks",
-    body: "Our crispy, handmade Taiwanese-style bites are seasoned to the recipes our family has cooked for three generations.",
+    /* Verbatim from the export, with "favorite" localised to en-AU to match
+       "flavour" in the panel above it. */
+    body: "Our crispy, handmade Taiwanese-style bites are seasoned with secret spices to complement your favourite drink.",
     scene: "snacks",
     side: "left",
   },
@@ -38,7 +40,10 @@ export const gallery = {
   heading: "Our Shop Gallery",
   subheading: "Handcrafted with love in the heart of Tasmania.",
   ctaLabel: "View All Photos",
-  featureCaption: "Signature Brews",
+  /* Stitch captioned its cup-lineup shot "Signature Brews". The feature panel
+     here shows a drink beside a bowl of popcorn chicken, so the caption names
+     what is actually in frame. */
+  featureCaption: "Boba & Bites",
 } as const;
 
 /**

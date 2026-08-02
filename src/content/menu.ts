@@ -1,3 +1,5 @@
+import { media } from "@/lib/media";
+
 /* ---------------------------------------------------------------------------
    Live menu, transcribed from the Boba House Uber Eats storefront
    (ubereats.com/au/store/boba-house/6tSjJcq1Qmid-oyikU08FA) on 2 Aug 2026.
@@ -37,10 +39,7 @@ function item(
   return { id, name, description, priceCents, badge };
 }
 
-/**
- * Uber Eats' four top-ranked items, in its own order. `categoryId` tells the
- * artwork which vessel to draw.
- */
+/** Uber Eats' four top-ranked items, in its own order. */
 export const featured = [
   {
     id: "brown-sugar-milk",
@@ -48,7 +47,7 @@ export const featured = [
     description: "Sweet and creamy milk infused with brown sugar.",
     priceCents: 810,
     badge: "No. 1 most liked",
-    categoryId: "milk-tea",
+    image: media.featBrownSugarMilk,
   },
   {
     id: "taiwanese-chicken-bites",
@@ -57,7 +56,7 @@ export const featured = [
       "Crispy bites filled with juicy chicken, bursting with Taiwanese-inspired flavours.",
     priceCents: 1350,
     badge: "No. 2 most liked",
-    categoryId: "snack-and-desserts",
+    image: media.featChickenBites,
   },
   {
     id: "taro-milk-tea-featured",
@@ -65,7 +64,7 @@ export const featured = [
     description: "Creamy tea infused with taro flavour.",
     priceCents: 790,
     badge: "No. 3 most liked",
-    categoryId: "milk-tea",
+    image: media.featTaroMilkTea,
   },
   {
     id: "original-large-fried-chicken",
@@ -73,7 +72,7 @@ export const featured = [
     description: "Crispy fried chicken with a Taiwanese twist.",
     priceCents: 1550,
     badge: "Kitchen favourite",
-    categoryId: "snack-and-desserts",
+    image: media.featFriedChicken,
   },
 ] as const;
 
