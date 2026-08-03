@@ -7,9 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "images": "node scripts/build-images.mjs",
-    "typegen": "sanity schema extract --enforce-required-fields --force && sanity typegen generate",
-    "seed": "tsx --env-file=.env.local scripts/sanity/seed.ts"
+    "icons": "node scripts/build-icons.mjs",
+    "typegen": "sanity schema extract --enforce-required-fields --force && sanity typegen generate"
   },
   "engines": {
     "node": ">=22.12"

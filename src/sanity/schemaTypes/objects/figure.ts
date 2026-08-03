@@ -7,9 +7,9 @@ import { defineField, defineType } from "sanity";
    from asset->metadata.dimensions, so next/image still gets intrinsic
    dimensions and there is no layout shift.
 
-   hotspot: true is what retires the hand-coded crop windows in
-   scripts/lib/manifest.mjs — editors drag the focal point, urlFor().fit('crop')
-   honours it. */
+   hotspot: true is what retired the hand-coded crop windows the old build
+   pipeline carried — editors drag the focal point and urlFor().fit('crop')
+   honours it at every breakpoint. */
 
 export const figure = defineType({
   name: "figure",
