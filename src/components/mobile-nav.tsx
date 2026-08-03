@@ -1,7 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import {
+  Compass,
+  House,
+  Menu,
+  Phone,
+  ReceiptText,
+  UtensilsCrossed,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { NavLink } from "@/components/nav-link";
 import { AnchorButton } from "@/components/ui/button";
 import {
@@ -20,6 +29,15 @@ import {
  * A client component, so everything it renders is passed down from SiteHeader
  * rather than fetched here.
  */
+
+/* Keyed by route because the schema constrains navLinks to exactly these three
+   — same pattern as the external-link icons. Falls back to a generic glyph so
+   a fourth route added in the Studio renders instead of crashing. */
+const routeIcons: Record<string, LucideIcon> = {
+  "/": House,
+  "/menu": UtensilsCrossed,
+  "/orders": ReceiptText,
+};
 
 export function MobileNav({
   siteName,
@@ -94,18 +112,24 @@ export function MobileNav({
 
           <nav aria-label="Primary" className="mt-8">
             <ul className="flex flex-col">
-              {navLinks.map((link) => (
-                <li key={link.route} className="border-b border-hairline">
-                  <NavLink
-                    href={link.route ?? "/"}
-                    variant="rail"
-                    onNavigate={close}
-                    className="w-full py-4 text-xl"
-                  >
-                    {link.label}
-                  </NavLink>
-                </li>
-              ))}
+              {navLinks.map((link) => {
+                const Icon = routeIcons[link.route ?? ""] ?? Compass;
+                return (
+                  <li key={link.route}>
+                    <NavLink
+                      href={link.route ?? "/"}
+                      variant="rail"
+                      onNavigate={close}
+                      icon={
+                        <Icon className="size-6" strokeWidth={1.75} />
+                      }
+                      className="w-full py-4 text-xl"
+                    >
+                      {link.label}
+                    </NavLink>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
