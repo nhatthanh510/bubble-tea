@@ -113,13 +113,12 @@ a Caramel Tint sweep. Circular spinners are banned.
 Caption chips sit *inside* the image's bottom-left padding box, never overlapping subject matter,
 with a Card White pill behind them.
 
-**Imagery** — raster only, WebP with a JPEG beside it, built by `npm run images` (§9). The hero,
-Why panels, gallery, Orders hero and the four Most Popular cards use the Stitch-generated
-photography staged in `assets/stitch/`. Menu rows that have no photograph fall back to a
-flavour-accurate thumbnail rendered from `scripts/lib/drink-svg.mjs` — drinks are coloured from
-their real flavour and given the vessel their category implies, so the thumbnail is information,
-not decoration. No `<img>` without an explicit `width`/`height`; every slot carries a `bg-band`
-placeholder so nothing flashes white while decoding.
+**Imagery** — photographs are Sanity assets, served from `cdn.sanity.io` and cropped by the
+hotspot an editor sets in the Studio. The hero, Why panels, gallery, Orders hero, the four Most
+Popular cards and all 64 menu thumbnails come from there. No `<img>` without an explicit
+`width`/`height` — dimensions come from `asset->metadata.dimensions`, so nothing reflows — and
+every slot carries a `bg-band` placeholder so nothing flashes white while decoding. Large images
+additionally blur up from Sanity's LQIP; the 64px menu thumbnails deliberately do not.
 
 ---
 

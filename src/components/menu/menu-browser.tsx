@@ -1,50 +1,62 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import { Search } from "lucide-react";
 import { MenuRow } from "@/components/menu/menu-row";
+import { SanityImage } from "@/components/sanity-image";
 import { AnchorButton } from "@/components/ui/button";
-import { contact } from "@/content/site";
-import {
+import type {
+  FeaturedItemView,
+  MenuBrowserCopy,
+  MenuCategoryView,
+} from "@/components/menu/types";
+
+/* Search state and scroll-spy both need the client, so everything arrives as
+   props from the server page — including the section ids, which are already
+   stega-cleaned there because they end up as DOM ids and === comparisons. */
+
+const POPULAR_ID = "popular";
+
+export function MenuBrowser({
   categories,
   featured,
-  formatPrice,
-  railSections,
-  type MenuCategory,
-} from "@/content/menu";
+  copy,
+}: {
+  categories: MenuCategoryView[];
+  featured: FeaturedItemView[];
+  copy: MenuBrowserCopy;
+}) {
+  const railSections = useMemo(
+    () => [
+      { id: POPULAR_ID, label: copy.featuredSectionLabel },
+      ...categories.map((category) => ({
+        id: category.id,
+        label: category.label,
+      })),
+    ],
+    [categories, copy.featuredSectionLabel],
+  );
 
-/* Search state and scroll-spy both need the client. The data is static and
-   imported directly rather than threaded through props. */
-
-export function MenuBrowser() {
   const [query, setQuery] = useState("");
-  const [activeSection, setActiveSection] = useState(railSections[0].id);
+  const [activeSection, setActiveSection] = useState(railSections[0]?.id ?? POPULAR_ID);
   const searchId = "menu-search";
 
   const normalised = query.trim().toLowerCase();
 
-  const visibleCategories: MenuCategory[] = useMemo(() => {
+  const visibleCategories = useMemo(() => {
     if (!normalised) return categories;
     return categories
       .map((category) => ({
         ...category,
-        items: category.items.filter(
-          (item) =>
-            item.name.toLowerCase().includes(normalised) ||
-            item.description.toLowerCase().includes(normalised),
-        ),
+        // Matching against the GROQ-computed `search` field rather than the
+        // displayed strings: those still carry stega characters.
+        items: category.items.filter((item) => item.search.includes(normalised)),
       }))
       .filter((category) => category.items.length > 0);
-  }, [normalised]);
+  }, [categories, normalised]);
 
   const showFeatured =
-    !normalised ||
-    featured.some(
-      (entry) =>
-        entry.name.toLowerCase().includes(normalised) ||
-        entry.description.toLowerCase().includes(normalised),
-    );
+    !normalised || featured.some((entry) => entry.search.includes(normalised));
 
   const resultCount =
     visibleCategories.reduce((total, category) => total + category.items.length, 0) +
@@ -54,7 +66,11 @@ export function MenuBrowser() {
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] lg:gap-16">
-      <CategoryRail active={activeSection} disabled={Boolean(normalised)} />
+      <CategoryRail
+        sections={railSections}
+        active={activeSection}
+        disabled={Boolean(normalised)}
+      />
 
       <div className="min-w-0">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -63,7 +79,7 @@ export function MenuBrowser() {
               htmlFor={searchId}
               className="block text-meta font-medium text-cocoa"
             >
-              Search the menu
+              {copy.searchLabel}
             </label>
             <div className="relative mt-2">
               <Search
@@ -76,20 +92,20 @@ export function MenuBrowser() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Taro, popcorn chicken, grass jelly…"
+                placeholder={copy.searchPlaceholder}
                 className="h-12 w-full rounded-field border border-hairline bg-card pr-4 pl-11 text-[0.9375rem] text-ink placeholder:text-cocoa/70"
               />
             </div>
           </div>
 
           <AnchorButton
-            href={contact.uberEatsHref}
+            href={copy.uberEatsUrl}
             target="_blank"
             rel="noreferrer"
             variant="outline"
             className="shrink-0"
           >
-            Order on Uber Eats
+            {copy.orderCtaLabel}
           </AnchorButton>
         </div>
 
@@ -100,13 +116,17 @@ export function MenuBrowser() {
         </p>
 
         {!hasResults ? (
-          <EmptyState query={query} onClear={() => setQuery("")} />
+          <EmptyState
+            query={query}
+            copy={copy.emptyState}
+            onClear={() => setQuery("")}
+          />
         ) : (
           <>
             {showFeatured ? (
               <MenuSection
-                id="popular"
-                label="Most Popular"
+                id={POPULAR_ID}
+                label={copy.featuredSectionLabel}
                 onActivate={setActiveSection}
               >
                 <div className="grid gap-5 md:grid-cols-2">
@@ -115,14 +135,13 @@ export function MenuBrowser() {
                       key={entry.id}
                       className="overflow-hidden rounded-card border border-hairline bg-card shadow-[var(--shadow-card)] transition-transform duration-300 ease-[var(--ease-spring)] hover:-translate-y-0.5"
                     >
-                      <Image
-                        src={entry.image.src}
-                        alt={entry.image.alt}
-                        width={entry.image.width}
-                        height={entry.image.height}
-                        sizes="(min-width: 768px) 30vw, 100vw"
-                        className="aspect-[4/3] w-full bg-band object-cover"
-                      />
+                      {entry.image ? (
+                        <SanityImage
+                          figure={entry.image}
+                          sizes="(min-width: 768px) 30vw, 100vw"
+                          className="aspect-[4/3] w-full bg-band object-cover"
+                        />
+                      ) : null}
                       <div className="p-6">
                         <h3 className="text-card-title font-semibold text-ink">
                           {entry.name}
@@ -131,7 +150,7 @@ export function MenuBrowser() {
                           {entry.description}
                         </p>
                         <p className="mt-4 font-mono font-medium tabular-nums text-ink">
-                          {formatPrice(entry.priceCents)}
+                          {entry.price}
                         </p>
                       </div>
                     </article>
@@ -208,9 +227,11 @@ function MenuSection({
 }
 
 function CategoryRail({
+  sections,
   active,
   disabled,
 }: {
+  sections: { id: string; label: string }[];
   active: string;
   disabled: boolean;
 }) {
@@ -222,7 +243,7 @@ function CategoryRail({
       className="min-w-0 lg:sticky lg:top-28 lg:self-start"
     >
       <ul className="-mx-(--spacing-gutter) flex gap-2 overflow-x-auto px-(--spacing-gutter) pb-2 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
-        {railSections.map((section) => {
+        {sections.map((section) => {
           const isActive = !disabled && section.id === active;
           return (
             <li key={section.id} className="shrink-0 lg:shrink">
@@ -249,9 +270,11 @@ function CategoryRail({
 /* DESIGN.md §4 — a composed empty state, not bare "No results". */
 function EmptyState({
   query,
+  copy,
   onClear,
 }: {
   query: string;
+  copy: MenuBrowserCopy["emptyState"];
   onClear: () => void;
 }) {
   return (
@@ -260,17 +283,15 @@ function EmptyState({
         <Search aria-hidden="true" className="size-6" strokeWidth={1.75} />
       </span>
       <h2 className="mt-5 text-card-title font-semibold text-ink">
-        Nothing matches “{query}”
+        {copy.heading.replace("{query}", query)}
       </h2>
-      <p className="mx-auto mt-2 max-w-[46ch] text-cocoa">
-        Try a shorter word, or browse the full list by category.
-      </p>
+      <p className="mx-auto mt-2 max-w-[46ch] text-cocoa">{copy.body}</p>
       <button
         type="button"
         onClick={onClear}
         className="mt-6 inline-flex min-h-11 items-center rounded-full border border-hairline px-5 text-[0.9375rem] font-medium text-ink transition-colors duration-200 hover:bg-caramel-tint/60 active:translate-y-px"
       >
-        Clear search
+        {copy.clearLabel}
       </button>
     </div>
   );

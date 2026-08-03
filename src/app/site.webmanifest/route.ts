@@ -1,18 +1,27 @@
-import { site } from "@/content/site";
+import { fetchStatic } from "@/sanity/lib/client";
+import { SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
+import type { SITE_SETTINGS_QUERY_RESULT } from "../../../sanity.types";
 
 /**
- * Served as a route rather than a static file so the brand strings stay in one
- * place — src/content/site.ts.
+ * Served as a route rather than a static file so the brand strings come from
+ * the CMS.
+ *
+ * Uses fetchStatic rather than sanityFetch: sanityFetch reads draft state, and
+ * anything request-time in here would flip this route from static to dynamic.
  */
-/* Nothing here varies per request — prerender it like the other routes. */
 export const dynamic = "force-static";
 
-export function GET() {
+export async function GET() {
+  const settings = await fetchStatic<SITE_SETTINGS_QUERY_RESULT>(
+    SITE_SETTINGS_QUERY,
+    ["siteSettings"],
+  );
+
   return Response.json(
     {
-      name: `${site.name} — ${site.tagline}`,
-      short_name: site.name,
-      description: site.description,
+      name: `${settings?.name ?? ""} — ${settings?.tagline ?? ""}`,
+      short_name: settings?.name ?? "",
+      description: settings?.description ?? "",
       start_url: "/",
       display: "standalone",
       background_color: "#fff8f6",

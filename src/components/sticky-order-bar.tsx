@@ -1,12 +1,15 @@
 import { PhoneCall } from "lucide-react";
-import { contact } from "@/content/site";
 import { AnchorButton } from "@/components/ui/button";
+import { getSiteSettings, interpolate, phoneHref } from "@/sanity/lib/settings";
 
 /* The floating pill from the Stitch mockup. No state, so it stays a server
    component — the safe-area inset is pure CSS. The footer carries matching
    bottom padding so this never covers a footer link. */
 
-export function StickyOrderBar() {
+export async function StickyOrderBar() {
+  const settings = await getSiteSettings();
+  const phoneDisplay = settings.contact?.phoneDisplay ?? "";
+
   return (
     <aside
       aria-label="Quick order"
@@ -19,24 +22,26 @@ export function StickyOrderBar() {
           </span>
 
           <span className="relative flex min-h-11 flex-col justify-center leading-tight">
-            <span className="text-[0.875rem] text-cocoa">Ready for pickup?</span>
+            <span className="text-[0.875rem] text-cocoa">
+              {settings.quickOrderPrompt}
+            </span>
             {/* The ::after grows the tap target past 44px without making the
                 floating bar taller than the design allows. */}
             <a
-              href={contact.phoneHref}
+              href={phoneHref(settings)}
               className="font-mono text-[0.9375rem] font-medium text-ink underline-offset-4 after:absolute after:inset-x-0 after:inset-y-0 after:content-[''] hover:underline"
             >
-              Call {contact.phoneDisplay}
+              {interpolate(settings.callCtaLabel, { phone: phoneDisplay })}
             </a>
           </span>
 
           <AnchorButton
-            href={contact.uberEatsHref}
+            href={settings.contact?.uberEatsUrl ?? ""}
             target="_blank"
             rel="noreferrer"
             className="shrink-0"
           >
-            Order Now
+            {settings.quickOrderCtaLabel}
           </AnchorButton>
         </div>
       </div>

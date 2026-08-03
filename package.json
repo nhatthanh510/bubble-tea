@@ -2,18 +2,37 @@
   "name": "bubble-tea",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.6.5",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "images": "node scripts/build-images.mjs"
+    "icons": "node scripts/build-icons.mjs",
+    "typegen": "sanity schema extract --enforce-required-fields --force && sanity typegen generate"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ]
   },
   "dependencies": {
+    "@sanity/client": "^7.26.0",
+    "@sanity/icons": "5.2.1",
+    "@sanity/image-url": "^2.1.1",
+    "@sanity/vision": "^6.8.0",
     "lucide-react": "^1.28.0",
     "next": "16.2.12",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "next-sanity": "^13.2.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "sanity": "^6.8.0",
+    "styled-components": "^6.4.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -24,6 +43,7 @@
     "eslint-config-next": "16.2.12",
     "sharp": "^0.35.3",
     "tailwindcss": "^4",
+    "tsx": "^4.23.5",
     "typescript": "^5"
   }
 }
