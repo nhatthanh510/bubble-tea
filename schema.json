@@ -69,7 +69,7 @@
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "slug": {
         "type": "objectAttribute",
@@ -77,7 +77,7 @@
           "type": "inline",
           "name": "slug"
         },
-        "optional": true
+        "optional": false
       },
       "items": {
         "type": "objectAttribute",
@@ -99,7 +99,7 @@
             }
           }
         },
-        "optional": true
+        "optional": false
       }
     }
   },
@@ -121,7 +121,7 @@
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "source": {
           "type": "objectAttribute",
@@ -178,7 +178,7 @@
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             },
             "headlineAccent": {
               "type": "objectAttribute",
@@ -192,7 +192,7 @@
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             },
             "image": {
               "type": "objectAttribute",
@@ -200,7 +200,7 @@
                 "type": "inline",
                 "name": "figure"
               },
-              "optional": true
+              "optional": false
             }
           }
         },
@@ -223,7 +223,7 @@
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             },
             "steps": {
               "type": "objectAttribute",
@@ -245,14 +245,14 @@
                   }
                 }
               },
-              "optional": true
+              "optional": false
             },
             "ctaLabel": {
               "type": "objectAttribute",
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             }
           }
         },
@@ -263,7 +263,7 @@
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "callAhead": {
         "type": "objectAttribute",
@@ -275,7 +275,7 @@
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             },
             "body": {
               "type": "objectAttribute",
@@ -289,7 +289,7 @@
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             }
           }
         },
@@ -305,7 +305,7 @@
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             },
             "subheading": {
               "type": "objectAttribute",
@@ -334,7 +334,7 @@
                   }
                 }
               },
-              "optional": true
+              "optional": false
             }
           }
         },
@@ -474,7 +474,7 @@
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -549,7 +549,7 @@
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "intro": {
         "type": "objectAttribute",
@@ -563,7 +563,7 @@
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "featured": {
         "type": "objectAttribute",
@@ -585,7 +585,7 @@
             }
           }
         },
-        "optional": true
+        "optional": false
       },
       "categories": {
         "type": "objectAttribute",
@@ -607,14 +607,14 @@
             }
           }
         },
-        "optional": true
+        "optional": false
       },
       "searchLabel": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "searchPlaceholder": {
         "type": "objectAttribute",
@@ -666,7 +666,7 @@
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "body": {
           "type": "objectAttribute",
@@ -680,7 +680,7 @@
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -730,7 +730,7 @@
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             },
             "headlineEditorial": {
               "type": "objectAttribute",
@@ -744,7 +744,7 @@
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             },
             "image": {
               "type": "objectAttribute",
@@ -752,7 +752,7 @@
                 "type": "inline",
                 "name": "figure"
               },
-              "optional": true
+              "optional": false
             }
           }
         },
@@ -768,7 +768,7 @@
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             },
             "panels": {
               "type": "objectAttribute",
@@ -790,7 +790,7 @@
                   }
                 }
               },
-              "optional": true
+              "optional": false
             }
           }
         },
@@ -802,7 +802,7 @@
           "type": "inline",
           "name": "galleryBlock"
         },
-        "optional": true
+        "optional": false
       },
       "values": {
         "type": "objectAttribute",
@@ -824,7 +824,7 @@
             }
           }
         },
-        "optional": true
+        "optional": false
       },
       "visit": {
         "type": "objectAttribute",
@@ -836,14 +836,14 @@
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             },
             "ctaLabel": {
               "type": "objectAttribute",
               "value": {
                 "type": "string"
               },
-              "optional": true
+              "optional": false
             },
             "locationLabel": {
               "type": "objectAttribute",
@@ -905,7 +905,7 @@
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "subheading": {
           "type": "objectAttribute",
@@ -920,7 +920,7 @@
             "type": "inline",
             "name": "figure"
           },
-          "optional": true
+          "optional": false
         },
         "featureCaption": {
           "type": "objectAttribute",
@@ -994,21 +994,21 @@
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "tagline": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "description": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "provenance": {
         "type": "objectAttribute",
@@ -1050,7 +1050,7 @@
             }
           ]
         },
-        "optional": true
+        "optional": false
       },
       "cuisine": {
         "type": "objectAttribute",
@@ -1076,7 +1076,7 @@
           "type": "inline",
           "name": "contactDetails"
         },
-        "optional": true
+        "optional": false
       },
       "address": {
         "type": "objectAttribute",
@@ -1084,7 +1084,7 @@
           "type": "inline",
           "name": "postalAddress"
         },
-        "optional": true
+        "optional": false
       },
       "openingHours": {
         "type": "objectAttribute",
@@ -1106,7 +1106,7 @@
             }
           }
         },
-        "optional": true
+        "optional": false
       },
       "navLinks": {
         "type": "objectAttribute",
@@ -1128,7 +1128,7 @@
             }
           }
         },
-        "optional": true
+        "optional": false
       },
       "externalLinks": {
         "type": "objectAttribute",
@@ -1150,14 +1150,14 @@
             }
           }
         },
-        "optional": true
+        "optional": false
       },
       "orderCtaLabel": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "quickOrderPrompt": {
         "type": "objectAttribute",
@@ -1171,28 +1171,28 @@
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "callCtaLabel": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "titleTemplate": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "defaultTitle": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "keywords": {
         "type": "objectAttribute",
@@ -1232,42 +1232,42 @@
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "addressLocality": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "addressRegion": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "postalCode": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "addressCountry": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "directionsUrl": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "mapImage": {
           "type": "objectAttribute",
@@ -1298,28 +1298,28 @@
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "phoneE164": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "email": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "uberEatsUrl": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -1342,14 +1342,14 @@
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         },
         "count": {
           "type": "objectAttribute",
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -1373,7 +1373,7 @@
             "type": "inline",
             "name": "menuItem.reference"
           },
-          "optional": true
+          "optional": false
         },
         "image": {
           "type": "objectAttribute",
@@ -1426,7 +1426,7 @@
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "slug": {
         "type": "objectAttribute",
@@ -1434,21 +1434,21 @@
           "type": "inline",
           "name": "slug"
         },
-        "optional": true
+        "optional": false
       },
       "description": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "priceCents": {
         "type": "objectAttribute",
         "value": {
           "type": "number"
         },
-        "optional": true
+        "optional": false
       },
       "image": {
         "type": "objectAttribute",
@@ -1479,21 +1479,21 @@
             "type": "inline",
             "name": "iconName"
           },
-          "optional": true
+          "optional": false
         },
         "title": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "body": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "image": {
           "type": "objectAttribute",
@@ -1501,7 +1501,7 @@
             "type": "inline",
             "name": "figure"
           },
-          "optional": true
+          "optional": false
         },
         "imageSide": {
           "type": "objectAttribute",
@@ -1518,7 +1518,7 @@
               }
             ]
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -1589,21 +1589,21 @@
               "type": "string"
             }
           },
-          "optional": true
+          "optional": false
         },
         "opens": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "closes": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -1627,14 +1627,14 @@
             "type": "inline",
             "name": "externalLinkKey"
           },
-          "optional": true
+          "optional": false
         },
         "label": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "description": {
           "type": "objectAttribute",
@@ -1648,7 +1648,7 @@
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -1692,7 +1692,7 @@
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "route": {
           "type": "objectAttribute",
@@ -1713,7 +1713,7 @@
               }
             ]
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -1736,14 +1736,14 @@
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "body": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -1767,21 +1767,21 @@
             "type": "inline",
             "name": "iconName"
           },
-          "optional": true
+          "optional": false
         },
         "title": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         },
         "body": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -1804,28 +1804,28 @@
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         },
         "bottom": {
           "type": "objectAttribute",
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         },
         "left": {
           "type": "objectAttribute",
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         },
         "right": {
           "type": "objectAttribute",
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -1848,28 +1848,28 @@
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         },
         "y": {
           "type": "objectAttribute",
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         },
         "height": {
           "type": "objectAttribute",
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         },
         "width": {
           "type": "objectAttribute",
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -2008,21 +2008,21 @@
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         },
         "width": {
           "type": "objectAttribute",
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         },
         "aspectRatio": {
           "type": "objectAttribute",
           "value": {
             "type": "number"
           },
-          "optional": true
+          "optional": false
         }
       }
     }
@@ -2177,35 +2177,35 @@
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "extension": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "mimeType": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "size": {
         "type": "objectAttribute",
         "value": {
           "type": "number"
         },
-        "optional": true
+        "optional": false
       },
       "assetId": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "uploadId": {
         "type": "objectAttribute",
@@ -2219,14 +2219,14 @@
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "url": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "source": {
         "type": "objectAttribute",
@@ -2350,35 +2350,35 @@
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "extension": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "mimeType": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "size": {
         "type": "objectAttribute",
         "value": {
           "type": "number"
         },
-        "optional": true
+        "optional": false
       },
       "assetId": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "uploadId": {
         "type": "objectAttribute",
@@ -2392,14 +2392,14 @@
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "url": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": true
+        "optional": false
       },
       "metadata": {
         "type": "objectAttribute",

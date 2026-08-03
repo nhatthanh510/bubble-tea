@@ -20,7 +20,10 @@ export type SanityFigure = {
   crop?: { top: number; bottom: number; left: number; right: number } | null;
   asset: {
     _id: string;
-    metadata: {
+    // Optional because not every projection asks for it: the 64 menu
+    // thumbnails deliberately skip lqip, which would add ~550 bytes each for
+    // 64px squares that need no blur-up.
+    metadata?: {
       lqip: string | null;
       dimensions: { width: number; height: number } | null;
     } | null;

@@ -10,7 +10,9 @@ import "../globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StickyOrderBar } from "@/components/sticky-order-bar";
-import { site } from "@/content/site";
+import { getSiteSettings } from "@/sanity/lib/settings";
+import { urlFor } from "@/sanity/lib/image";
+import { siteUrl } from "@/lib/site-url";
 
 /* DESIGN.md §3 — Quicksand display and Plus Jakarta Sans body, matching the
    Stitch "Earth & Boba" system. Geist Mono carries prices and hours;
@@ -41,64 +43,68 @@ const instrumentSerif = Instrument_Serif({
   style: "italic",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} — Bubble Tea & Taiwanese Bites in Launceston`,
-    template: `%s — ${site.name}`,
-  },
-  description: site.description,
-  applicationName: site.name,
-  keywords: [
-    "bubble tea Launceston",
-    "boba Launceston",
-    "milk tea Tasmania",
-    "Taiwanese snacks Launceston",
-    "Boba House",
-  ],
-  authors: [{ name: site.name, url: site.url }],
-  creator: site.name,
-  publisher: site.name,
-  alternates: { canonical: "/" },
-  category: "food",
-  formatDetection: { telephone: true, address: true, email: true },
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    locale: "en_AU",
-    url: site.url,
-    title: `${site.name} — Bubble Tea & Taiwanese Bites in Launceston`,
-    description: site.description,
-    images: [
-      {
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: `${site.name} — five signature bubble teas on the counter`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} — Bubble Tea & Taiwanese Bites in Launceston`,
-    description: site.description,
-    images: ["/og.jpg"],
-  },
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon.png", type: "image/png", sizes: "32x32" },
-      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
-    ],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
-  },
-  manifest: "/site.webmanifest",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const name = settings.name ?? "Boba House";
+  const title = settings.defaultTitle ?? name;
+  const description = settings.description ?? "";
+  const ogImage = settings.ogImage?.asset
+    ? urlFor(settings.ogImage).width(1200).height(630).fit("crop").url()
+    : "/og.jpg";
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: title,
+      template: settings.titleTemplate ?? `%s — ${name}`,
+    },
+    description,
+    applicationName: name,
+    keywords: settings.keywords ?? undefined,
+    authors: [{ name, url: siteUrl }],
+    creator: name,
+    publisher: name,
+    alternates: { canonical: "/" },
+    category: "food",
+    formatDetection: { telephone: true, address: true, email: true },
+    openGraph: {
+      type: "website",
+      siteName: name,
+      locale: "en_AU",
+      url: siteUrl,
+      title,
+      description,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: settings.ogImage?.alt ?? `${name} — ${settings.tagline ?? ""}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/favicon.png", type: "image/png", sizes: "32x32" },
+        { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      ],
+      apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
+    },
+    manifest: "/site.webmanifest",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#fff8f6",

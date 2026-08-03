@@ -1,106 +1,110 @@
-import { categories, featured, formatPrice } from "@/content/menu";
-import { contact, location, openingHours, site } from "@/content/site";
+import { toPostalAddress, type Address } from "@/lib/address";
+import { toOpeningHoursSpecification, type HoursRow } from "@/lib/hours";
+import { siteUrl } from "@/lib/site-url";
 
 /**
  * schema.org JSON-LD.
  *
- * Everything here is derived from the same content modules the pages render,
- * so the markup can never drift from what a visitor sees — which is exactly
- * what Google checks for when it decides whether to trust a rich result.
+ * These are pure functions taking already-fetched data, so the markup is built
+ * from exactly the same objects the pages render and cannot drift from what a
+ * visitor sees — which is what Google checks before trusting a rich result.
+ *
+ * Callers must fetch with `stega: false`. Invisible click-to-edit characters
+ * inside a JSON-LD blob are invalid data that a crawler will read.
+ *
+ * The day/time parsers that used to live here are gone: hours are authored
+ * structured now and formatted for display, rather than authored for display
+ * and reverse-parsed for markup.
  */
 
-/** "Mon – Sat" / "10:00 AM – 5:00 PM" → schema's day codes and 24h times. */
-const DAY_CODES: Record<string, string> = {
-  mon: "Monday",
-  tue: "Tuesday",
-  wed: "Wednesday",
-  thu: "Thursday",
-  fri: "Friday",
-  sat: "Saturday",
-  sun: "Sunday",
+type MenuItemLike = {
+  name: string | null;
+  description: string | null;
+  priceCents: number | null;
 };
-const ORDER = Object.values(DAY_CODES);
 
-function expandDays(label: string): string[] {
-  const parts = label.toLowerCase().split("–").map((s) => s.trim());
-  const first = DAY_CODES[parts[0]?.slice(0, 3)];
-  if (parts.length === 1) return first ? [first] : [];
-  const last = DAY_CODES[parts[1]?.slice(0, 3)];
-  if (!first || !last) return [];
-  return ORDER.slice(ORDER.indexOf(first), ORDER.indexOf(last) + 1);
-}
+type CategoryLike = {
+  title: string | null;
+  items: MenuItemLike[] | null;
+};
 
-function to24h(label: string): string {
-  const m = label.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-  if (!m) return label;
-  let h = Number(m[1]) % 12;
-  if (m[3].toUpperCase() === "PM") h += 12;
-  return `${String(h).padStart(2, "0")}:${m[2]}`;
-}
+type RestaurantInput = {
+  name: string | null;
+  description: string | null;
+  priceRange: string | null;
+  cuisine: string[] | null;
+  contact: {
+    phoneE164: string | null;
+    email: string | null;
+    uberEatsUrl: string | null;
+  } | null;
+  address: Address | null;
+  openingHours: HoursRow[] | null;
+  rating: { value: number | null; count: number | null } | null;
+  ogImageUrl: string | null;
+};
 
-const openingHoursSpecification = openingHours.map((entry) => {
-  const [opens, closes] = entry.hours.split("–").map((s) => to24h(s));
+function offer(priceCents: number | null) {
   return {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: expandDays(entry.days),
-    opens,
-    closes,
+    "@type": "Offer",
+    price: ((priceCents ?? 0) / 100).toFixed(2),
+    priceCurrency: "AUD",
   };
-});
+}
 
-const hasMenu = {
-  "@type": "Menu",
-  name: `${site.name} Menu`,
-  hasMenuSection: categories.map((category) => ({
-    "@type": "MenuSection",
-    name: category.label,
-    hasMenuItem: category.items.map((item) => ({
-      "@type": "MenuItem",
-      name: item.name,
-      description: item.description,
-      offers: {
-        "@type": "Offer",
-        price: (item.priceCents / 100).toFixed(2),
-        priceCurrency: "AUD",
-      },
+function menuJsonLd(name: string, categories: CategoryLike[]) {
+  return {
+    "@type": "Menu",
+    name: `${name} Menu`,
+    hasMenuSection: categories.map((category) => ({
+      "@type": "MenuSection",
+      name: category.title ?? "",
+      hasMenuItem: (category.items ?? []).map((item) => ({
+        "@type": "MenuItem",
+        name: item.name ?? "",
+        description: item.description ?? "",
+        offers: offer(item.priceCents),
+      })),
     })),
-  })),
-};
+  };
+}
 
-export function restaurantJsonLd() {
+export function restaurantJsonLd(
+  settings: RestaurantInput,
+  categories: CategoryLike[] = [],
+) {
+  const name = settings.name ?? "";
+
   return {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    "@id": `${site.url}/#restaurant`,
-    name: site.name,
-    description: site.description,
-    url: site.url,
-    image: [`${site.url}/og.jpg`],
-    telephone: contact.phoneHref.replace("tel:", ""),
-    email: contact.email,
-    priceRange: site.priceRange,
-    servesCuisine: [...site.cuisine],
+    "@id": `${siteUrl}/#restaurant`,
+    name,
+    description: settings.description ?? "",
+    url: siteUrl,
+    image: [settings.ogImageUrl ?? `${siteUrl}/og.jpg`],
+    telephone: settings.contact?.phoneE164 ?? "",
+    email: settings.contact?.email ?? "",
+    priceRange: settings.priceRange ?? "",
+    servesCuisine: settings.cuisine ?? [],
     currenciesAccepted: "AUD",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: location.street.replace(/,$/, ""),
-      addressLocality: "Launceston",
-      addressRegion: "TAS",
-      postalCode: "7250",
-      addressCountry: "AU",
-    },
-    openingHoursSpecification,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: site.rating.value,
-      reviewCount: site.rating.count,
-    },
-    hasMenu,
+    address: settings.address ? toPostalAddress(settings.address) : undefined,
+    openingHoursSpecification: toOpeningHoursSpecification(
+      settings.openingHours ?? [],
+    ),
+    aggregateRating: settings.rating
+      ? {
+          "@type": "AggregateRating",
+          ratingValue: settings.rating.value,
+          reviewCount: settings.rating.count,
+        }
+      : undefined,
+    hasMenu: categories.length ? menuJsonLd(name, categories) : undefined,
     potentialAction: {
       "@type": "OrderAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: contact.uberEatsHref,
+        urlTemplate: settings.contact?.uberEatsUrl ?? "",
         actionPlatform: [
           "http://schema.org/DesktopWebPlatform",
           "http://schema.org/MobileWebPlatform",
@@ -122,29 +126,25 @@ export function breadcrumbJsonLd(trail: Array<{ name: string; path: string }>) {
       "@type": "ListItem",
       position: i + 1,
       name: crumb.name,
-      item: `${site.url}${crumb.path}`,
+      item: `${siteUrl}${crumb.path}`,
     })),
   };
 }
 
-/** ItemList of the four best sellers, for the Menu page. */
-export function featuredItemsJsonLd() {
+/** ItemList of the best sellers, for the Menu page. */
+export function featuredItemsJsonLd(name: string, items: MenuItemLike[]) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `${site.name} — most popular`,
-    itemListElement: featured.map((entry, i) => ({
+    name: `${name} — most popular`,
+    itemListElement: items.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
         "@type": "MenuItem",
-        name: entry.name,
-        description: entry.description,
-        offers: {
-          "@type": "Offer",
-          price: formatPrice(entry.priceCents).replace("$", ""),
-          priceCurrency: "AUD",
-        },
+        name: item.name ?? "",
+        description: item.description ?? "",
+        offers: offer(item.priceCents),
       },
     })),
   };

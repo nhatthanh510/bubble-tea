@@ -28,9 +28,9 @@ export type MenuCategory = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  title?: string;
-  slug?: Slug;
-  items?: Array<
+  title: string;
+  slug: Slug;
+  items: Array<
     {
       _key: string;
     } & MenuItemReference
@@ -39,7 +39,7 @@ export type MenuCategory = {
 
 export type Slug = {
   _type: "slug";
-  current?: string;
+  current: string;
   source?: string;
 };
 
@@ -50,31 +50,31 @@ export type OrdersPage = {
   _updatedAt: string;
   _rev: string;
   hero?: {
-    headline?: string;
+    headline: string;
     headlineAccent?: string;
-    body?: string;
-    image?: Figure;
+    body: string;
+    image: Figure;
   };
   uberEatsSection?: {
     eyebrow?: string;
-    heading?: string;
-    steps?: Array<
+    heading: string;
+    steps: Array<
       {
         _key: string;
       } & OrderStep
     >;
-    ctaLabel?: string;
+    ctaLabel: string;
   };
-  hoursHeading?: string;
+  hoursHeading: string;
   callAhead?: {
-    heading?: string;
+    heading: string;
     body?: string;
-    ctaLabel?: string;
+    ctaLabel: string;
   };
   freshness?: {
-    heading?: string;
+    heading: string;
     subheading?: string;
-    items?: Array<
+    items: Array<
       {
         _key: string;
       } & IconFeature
@@ -104,7 +104,7 @@ export type Figure = {
   media?: unknown;
   hotspot?: SanityImageHotspot;
   crop?: SanityImageCrop;
-  alt?: string;
+  alt: string;
 };
 
 export type MenuCategoryReference = {
@@ -120,20 +120,20 @@ export type MenuPage = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  heading?: string;
+  heading: string;
   intro?: string;
-  featuredSectionLabel?: string;
-  featured?: Array<
+  featuredSectionLabel: string;
+  featured: Array<
     {
       _key: string;
     } & FeaturedMenuItem
   >;
-  categories?: Array<
+  categories: Array<
     {
       _key: string;
     } & MenuCategoryReference
   >;
-  searchLabel?: string;
+  searchLabel: string;
   searchPlaceholder?: string;
   emptyState?: EmptyState;
   breadcrumbLabel?: string;
@@ -142,9 +142,9 @@ export type MenuPage = {
 
 export type EmptyState = {
   _type: "emptyState";
-  heading?: string;
+  heading: string;
   body?: string;
-  clearLabel?: string;
+  clearLabel: string;
 };
 
 export type HomePage = {
@@ -154,28 +154,28 @@ export type HomePage = {
   _updatedAt: string;
   _rev: string;
   hero?: {
-    headline?: string;
+    headline: string;
     headlineEditorial?: string;
-    body?: string;
-    image?: Figure;
+    body: string;
+    image: Figure;
   };
   whySection?: {
-    heading?: string;
-    panels?: Array<
+    heading: string;
+    panels: Array<
       {
         _key: string;
       } & StoryPanel
     >;
   };
-  gallery?: GalleryBlock;
-  values?: Array<
+  gallery: GalleryBlock;
+  values: Array<
     {
       _key: string;
     } & IconFeature
   >;
   visit?: {
-    heading?: string;
-    ctaLabel?: string;
+    heading: string;
+    ctaLabel: string;
     locationLabel?: string;
     hoursLabel?: string;
     contactLabel?: string;
@@ -186,9 +186,9 @@ export type HomePage = {
 
 export type GalleryBlock = {
   _type: "galleryBlock";
-  heading?: string;
+  heading: string;
   subheading?: string;
-  feature?: Figure;
+  feature: Figure;
   featureCaption?: string;
   supporting?: Array<
     {
@@ -203,70 +203,70 @@ export type SiteSettings = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  name?: string;
-  tagline?: string;
-  description?: string;
+  name: string;
+  tagline: string;
+  description: string;
   provenance?: string;
   colophon?: string;
   copyrightLine?: string;
-  priceRange?: "$" | "$$" | "$$$";
+  priceRange: "$" | "$$" | "$$$";
   cuisine?: Array<string>;
   rating?: AggregateRating;
-  contact?: ContactDetails;
-  address?: PostalAddress;
-  openingHours?: Array<
+  contact: ContactDetails;
+  address: PostalAddress;
+  openingHours: Array<
     {
       _key: string;
     } & OpeningHoursRow
   >;
-  navLinks?: Array<
+  navLinks: Array<
     {
       _key: string;
     } & NavLink
   >;
-  externalLinks?: Array<
+  externalLinks: Array<
     {
       _key: string;
     } & ExternalLink
   >;
-  orderCtaLabel?: string;
+  orderCtaLabel: string;
   quickOrderPrompt?: string;
-  quickOrderCtaLabel?: string;
-  callCtaLabel?: string;
-  titleTemplate?: string;
-  defaultTitle?: string;
+  quickOrderCtaLabel: string;
+  callCtaLabel: string;
+  titleTemplate: string;
+  defaultTitle: string;
   keywords?: Array<string>;
   ogImage?: Figure;
 };
 
 export type PostalAddress = {
   _type: "postalAddress";
-  streetAddress?: string;
-  addressLocality?: string;
-  addressRegion?: string;
-  postalCode?: string;
-  addressCountry?: string;
-  directionsUrl?: string;
+  streetAddress: string;
+  addressLocality: string;
+  addressRegion: string;
+  postalCode: string;
+  addressCountry: string;
+  directionsUrl: string;
   mapImage?: Figure;
 };
 
 export type ContactDetails = {
   _type: "contactDetails";
-  phoneDisplay?: string;
-  phoneE164?: string;
-  email?: string;
-  uberEatsUrl?: string;
+  phoneDisplay: string;
+  phoneE164: string;
+  email: string;
+  uberEatsUrl: string;
 };
 
 export type AggregateRating = {
   _type: "aggregateRating";
-  value?: number;
-  count?: number;
+  value: number;
+  count: number;
 };
 
 export type FeaturedMenuItem = {
   _type: "featuredMenuItem";
-  item?: MenuItemReference;
+  item: MenuItemReference;
   image?: Figure;
 };
 
@@ -276,20 +276,20 @@ export type MenuItem = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  name?: string;
-  slug?: Slug;
-  description?: string;
-  priceCents?: number;
+  name: string;
+  slug: Slug;
+  description: string;
+  priceCents: number;
   image?: Figure;
 };
 
 export type StoryPanel = {
   _type: "storyPanel";
-  icon?: IconName;
-  title?: string;
-  body?: string;
-  image?: Figure;
-  imageSide?: "right" | "left";
+  icon: IconName;
+  title: string;
+  body: string;
+  image: Figure;
+  imageSide: "right" | "left";
 };
 
 export type IconName =
@@ -305,54 +305,54 @@ export type IconName =
 
 export type OpeningHoursRow = {
   _type: "openingHoursRow";
-  days?: Array<string>;
-  opens?: string;
-  closes?: string;
+  days: Array<string>;
+  opens: string;
+  closes: string;
 };
 
 export type ExternalLink = {
   _type: "externalLink";
-  key?: ExternalLinkKey;
-  label?: string;
+  key: ExternalLinkKey;
+  label: string;
   description?: string;
-  url?: string;
+  url: string;
 };
 
 export type ExternalLinkKey = "google" | "facebook" | "ubereats";
 
 export type NavLink = {
   _type: "navLink";
-  label?: string;
-  route?: "/" | "/menu" | "/orders";
+  label: string;
+  route: "/" | "/menu" | "/orders";
 };
 
 export type OrderStep = {
   _type: "orderStep";
-  title?: string;
-  body?: string;
+  title: string;
+  body: string;
 };
 
 export type IconFeature = {
   _type: "iconFeature";
-  icon?: IconName;
-  title?: string;
-  body?: string;
+  icon: IconName;
+  title: string;
+  body: string;
 };
 
 export type SanityImageCrop = {
   _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
 };
 
 export type SanityImageHotspot = {
   _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
+  x: number;
+  y: number;
+  height: number;
+  width: number;
 };
 
 export type SanityImagePaletteSwatch = {
@@ -376,9 +376,9 @@ export type SanityImagePalette = {
 
 export type SanityImageDimensions = {
   _type: "sanity.imageDimensions";
-  height?: number;
-  width?: number;
-  aspectRatio?: number;
+  height: number;
+  width: number;
+  aspectRatio: number;
 };
 
 export type SanityImageMetadata = {
@@ -404,14 +404,14 @@ export type SanityFileAsset = {
   title?: string;
   description?: string;
   altText?: string;
-  sha1hash?: string;
-  extension?: string;
-  mimeType?: string;
-  size?: number;
-  assetId?: string;
+  sha1hash: string;
+  extension: string;
+  mimeType: string;
+  size: number;
+  assetId: string;
   uploadId?: string;
-  path?: string;
-  url?: string;
+  path: string;
+  url: string;
   source?: SanityAssetSourceData;
 };
 
@@ -433,14 +433,14 @@ export type SanityImageAsset = {
   title?: string;
   description?: string;
   altText?: string;
-  sha1hash?: string;
-  extension?: string;
-  mimeType?: string;
-  size?: number;
-  assetId?: string;
+  sha1hash: string;
+  extension: string;
+  mimeType: string;
+  size: number;
+  assetId: string;
   uploadId?: string;
-  path?: string;
-  url?: string;
+  path: string;
+  url: string;
   metadata?: SanityImageMetadata;
   source?: SanityAssetSourceData;
 };
@@ -489,3 +489,550 @@ export type AllSanitySchemaTypes =
   | SanityAssetSourceData
   | SanityImageAsset
   | Geopoint;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: SITE_SETTINGS_QUERY
+// Query: *[_id == "siteSettings"][0]{  name,  tagline,  description,  provenance,  colophon,  copyrightLine,  priceRange,  cuisine,  rating,  contact,  address{    streetAddress, addressLocality, addressRegion, postalCode, addressCountry,    directionsUrl,    mapImage{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } }  },  openingHours[]{ days, opens, closes },  navLinks[]{ label, route },  externalLinks[]{ key, label, description, url },  orderCtaLabel,  quickOrderPrompt,  quickOrderCtaLabel,  callCtaLabel,  titleTemplate,  defaultTitle,  keywords,  ogImage{ alt, asset->{ _id } }}
+export type SITE_SETTINGS_QUERY_RESULT =
+  | {
+      name: null;
+      tagline: null;
+      description: null;
+      provenance: null;
+      colophon: null;
+      copyrightLine: null;
+      priceRange: null;
+      cuisine: null;
+      rating: null;
+      contact: null;
+      address: null;
+      openingHours: null;
+      navLinks: null;
+      externalLinks: null;
+      orderCtaLabel: null;
+      quickOrderPrompt: null;
+      quickOrderCtaLabel: null;
+      callCtaLabel: null;
+      titleTemplate: null;
+      defaultTitle: null;
+      keywords: null;
+      ogImage: null;
+    }
+  | {
+      name: string;
+      tagline: null;
+      description: string;
+      provenance: null;
+      colophon: null;
+      copyrightLine: null;
+      priceRange: null;
+      cuisine: null;
+      rating: null;
+      contact: null;
+      address: null;
+      openingHours: null;
+      navLinks: null;
+      externalLinks: null;
+      orderCtaLabel: null;
+      quickOrderPrompt: null;
+      quickOrderCtaLabel: null;
+      callCtaLabel: null;
+      titleTemplate: null;
+      defaultTitle: null;
+      keywords: null;
+      ogImage: null;
+    }
+  | {
+      name: null;
+      tagline: null;
+      description: string | null;
+      provenance: null;
+      colophon: null;
+      copyrightLine: null;
+      priceRange: null;
+      cuisine: null;
+      rating: null;
+      contact: null;
+      address: null;
+      openingHours: null;
+      navLinks: null;
+      externalLinks: null;
+      orderCtaLabel: null;
+      quickOrderPrompt: null;
+      quickOrderCtaLabel: null;
+      callCtaLabel: null;
+      titleTemplate: null;
+      defaultTitle: null;
+      keywords: null;
+      ogImage: null;
+    }
+  | {
+      name: string;
+      tagline: string;
+      description: string;
+      provenance: string | null;
+      colophon: string | null;
+      copyrightLine: string | null;
+      priceRange: "$" | "$$" | "$$$";
+      cuisine: Array<string> | null;
+      rating: AggregateRating | null;
+      contact: ContactDetails;
+      address: {
+        streetAddress: string;
+        addressLocality: string;
+        addressRegion: string;
+        postalCode: string;
+        addressCountry: string;
+        directionsUrl: string;
+        mapImage: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            } | null;
+          } | null;
+        } | null;
+      };
+      openingHours: Array<{
+        days: Array<string>;
+        opens: string;
+        closes: string;
+      }>;
+      navLinks: Array<{
+        label: string;
+        route: "/" | "/menu" | "/orders";
+      }>;
+      externalLinks: Array<{
+        key: ExternalLinkKey;
+        label: string;
+        description: string | null;
+        url: string;
+      }>;
+      orderCtaLabel: string;
+      quickOrderPrompt: string | null;
+      quickOrderCtaLabel: string;
+      callCtaLabel: string;
+      titleTemplate: string;
+      defaultTitle: string;
+      keywords: Array<string> | null;
+      ogImage: {
+        alt: string;
+        asset: {
+          _id: string;
+        } | null;
+      } | null;
+    }
+  | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: HOME_PAGE_QUERY
+// Query: *[_id == "homePage"][0]{  hero{    headline, headlineEditorial, body,    image{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } }  },  whySection{    heading,    panels[]{      _key, icon, title, body, imageSide,      image{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } }    }  },  gallery{    heading, subheading, featureCaption,    feature{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } },    supporting[]{ _key, alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } }  },  values[]{ _key, icon, title, body },  visit{ heading, ctaLabel, locationLabel, hoursLabel, contactLabel },  breadcrumbLabel,  seo{ title, description, ogImage{ alt, asset->{ _id } } }}
+export type HOME_PAGE_QUERY_RESULT =
+  | {
+      hero: null;
+      whySection: null;
+      gallery: null;
+      values: null;
+      visit: null;
+      breadcrumbLabel: null;
+      seo: null;
+    }
+  | {
+      hero: null;
+      whySection: null;
+      gallery: null;
+      values: null;
+      visit: null;
+      breadcrumbLabel: string | null;
+      seo: {
+        title: string | null;
+        description: string | null;
+        ogImage: {
+          alt: string;
+          asset: {
+            _id: string;
+          } | null;
+        } | null;
+      } | null;
+    }
+  | {
+      hero: {
+        headline: string;
+        headlineEditorial: null;
+        body: string;
+        image: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            } | null;
+          } | null;
+        };
+      } | null;
+      whySection: null;
+      gallery: null;
+      values: null;
+      visit: null;
+      breadcrumbLabel: string | null;
+      seo: {
+        title: string | null;
+        description: string | null;
+        ogImage: {
+          alt: string;
+          asset: {
+            _id: string;
+          } | null;
+        } | null;
+      } | null;
+    }
+  | {
+      hero: {
+        headline: string;
+        headlineEditorial: string | null;
+        body: string;
+        image: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            } | null;
+          } | null;
+        };
+      } | null;
+      whySection: {
+        heading: string;
+        panels: Array<{
+          _key: string;
+          icon: IconName;
+          title: string;
+          body: string;
+          imageSide: "left" | "right";
+          image: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+              metadata: {
+                lqip: string | null;
+                dimensions: SanityImageDimensions | null;
+              } | null;
+            } | null;
+          };
+        }>;
+      } | null;
+      gallery: {
+        heading: string;
+        subheading: string | null;
+        featureCaption: string | null;
+        feature: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            } | null;
+          } | null;
+        };
+        supporting: Array<{
+          _key: string;
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            } | null;
+          } | null;
+        }> | null;
+      };
+      values: Array<{
+        _key: string;
+        icon: IconName;
+        title: string;
+        body: string;
+      }>;
+      visit: {
+        heading: string;
+        ctaLabel: string;
+        locationLabel: string | null;
+        hoursLabel: string | null;
+        contactLabel: string | null;
+      } | null;
+      breadcrumbLabel: string | null;
+      seo: {
+        title: string | null;
+        description: string | null;
+        ogImage: {
+          alt: string;
+          asset: {
+            _id: string;
+          } | null;
+        } | null;
+      } | null;
+    }
+  | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: ORDERS_PAGE_QUERY
+// Query: *[_id == "ordersPage"][0]{  hero{    headline, headlineAccent, body,    image{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } }  },  uberEatsSection{    eyebrow, heading, ctaLabel,    steps[]{ _key, title, body }  },  hoursHeading,  callAhead{ heading, body, ctaLabel },  freshness{    heading, subheading,    items[]{ _key, icon, title, body }  },  breadcrumbLabel,  seo{ title, description, ogImage{ alt, asset->{ _id } } }}
+export type ORDERS_PAGE_QUERY_RESULT =
+  | {
+      hero: null;
+      uberEatsSection: null;
+      hoursHeading: null;
+      callAhead: null;
+      freshness: null;
+      breadcrumbLabel: null;
+      seo: null;
+    }
+  | {
+      hero: null;
+      uberEatsSection: null;
+      hoursHeading: null;
+      callAhead: null;
+      freshness: null;
+      breadcrumbLabel: string | null;
+      seo: {
+        title: string | null;
+        description: string | null;
+        ogImage: {
+          alt: string;
+          asset: {
+            _id: string;
+          } | null;
+        } | null;
+      } | null;
+    }
+  | {
+      hero: {
+        headline: string;
+        headlineAccent: null;
+        body: string;
+        image: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            } | null;
+          } | null;
+        };
+      } | null;
+      uberEatsSection: null;
+      hoursHeading: null;
+      callAhead: null;
+      freshness: null;
+      breadcrumbLabel: string | null;
+      seo: {
+        title: string | null;
+        description: string | null;
+        ogImage: {
+          alt: string;
+          asset: {
+            _id: string;
+          } | null;
+        } | null;
+      } | null;
+    }
+  | {
+      hero: {
+        headline: string;
+        headlineAccent: string | null;
+        body: string;
+        image: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            } | null;
+          } | null;
+        };
+      } | null;
+      uberEatsSection: {
+        eyebrow: string | null;
+        heading: string;
+        ctaLabel: string;
+        steps: Array<{
+          _key: string;
+          title: string;
+          body: string;
+        }>;
+      } | null;
+      hoursHeading: string;
+      callAhead: {
+        heading: string;
+        body: string | null;
+        ctaLabel: string;
+      } | null;
+      freshness: {
+        heading: string;
+        subheading: string | null;
+        items: Array<{
+          _key: string;
+          icon: IconName;
+          title: string;
+          body: string;
+        }>;
+      } | null;
+      breadcrumbLabel: string | null;
+      seo: {
+        title: string | null;
+        description: string | null;
+        ogImage: {
+          alt: string;
+          asset: {
+            _id: string;
+          } | null;
+        } | null;
+      } | null;
+    }
+  | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: MENU_PAGE_QUERY
+// Query: *[_id == "menuPage"][0]{  heading,  intro,  featuredSectionLabel,  featured[]{    _key,    image{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } },    item->{      _id, name, description, priceCents,      "slug": slug.current,      image{ alt, hotspot, crop, asset->{ _id } }    }  },  categories[]->{    _id,    title,    "slug": slug.current,    items[]->{      _id, name, description, priceCents,      "slug": slug.current,      image{ alt, hotspot, crop, asset->{ _id } },      "search": lower(name + " " + description)    }  },  searchLabel,  searchPlaceholder,  emptyState{ heading, body, clearLabel },  breadcrumbLabel,  seo{ title, description, ogImage{ alt, asset->{ _id } } }}
+export type MENU_PAGE_QUERY_RESULT =
+  | {
+      heading: null;
+      intro: null;
+      featuredSectionLabel: null;
+      featured: null;
+      categories: null;
+      searchLabel: null;
+      searchPlaceholder: null;
+      emptyState: null;
+      breadcrumbLabel: null;
+      seo: null;
+    }
+  | {
+      heading: string;
+      intro: string | null;
+      featuredSectionLabel: string;
+      featured: Array<{
+        _key: string;
+        image: {
+          alt: string;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: SanityImageDimensions | null;
+            } | null;
+          } | null;
+        } | null;
+        item: {
+          _id: string;
+          name: string;
+          description: string;
+          priceCents: number;
+          slug: string;
+          image: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+            } | null;
+          } | null;
+        };
+      }>;
+      categories: Array<{
+        _id: string;
+        title: string;
+        slug: string;
+        items: Array<{
+          _id: string;
+          name: string;
+          description: string;
+          priceCents: number;
+          slug: string;
+          image: {
+            alt: string;
+            hotspot: SanityImageHotspot | null;
+            crop: SanityImageCrop | null;
+            asset: {
+              _id: string;
+            } | null;
+          } | null;
+          search: string;
+        }>;
+      }>;
+      searchLabel: string;
+      searchPlaceholder: string | null;
+      emptyState: {
+        heading: string;
+        body: string | null;
+        clearLabel: string;
+      } | null;
+      breadcrumbLabel: string | null;
+      seo: {
+        title: string | null;
+        description: string | null;
+        ogImage: {
+          alt: string;
+          asset: {
+            _id: string;
+          } | null;
+        } | null;
+      } | null;
+    }
+  | {
+      heading: null;
+      intro: null;
+      featuredSectionLabel: null;
+      featured: null;
+      categories: null;
+      searchLabel: null;
+      searchPlaceholder: null;
+      emptyState: null;
+      breadcrumbLabel: string | null;
+      seo: {
+        title: string | null;
+        description: string | null;
+        ogImage: {
+          alt: string;
+          asset: {
+            _id: string;
+          } | null;
+        } | null;
+      } | null;
+    }
+  | null;
+
+// Query TypeMap
+import "@sanity/client";
+declare module "@sanity/client" {
+  interface SanityQueries {
+    '*[_id == "siteSettings"][0]{\n  name,\n  tagline,\n  description,\n  provenance,\n  colophon,\n  copyrightLine,\n  priceRange,\n  cuisine,\n  rating,\n  contact,\n  address{\n    streetAddress, addressLocality, addressRegion, postalCode, addressCountry,\n    directionsUrl,\n    mapImage{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } }\n  },\n  openingHours[]{ days, opens, closes },\n  navLinks[]{ label, route },\n  externalLinks[]{ key, label, description, url },\n  orderCtaLabel,\n  quickOrderPrompt,\n  quickOrderCtaLabel,\n  callCtaLabel,\n  titleTemplate,\n  defaultTitle,\n  keywords,\n  ogImage{ alt, asset->{ _id } }\n}': SITE_SETTINGS_QUERY_RESULT;
+    '*[_id == "homePage"][0]{\n  hero{\n    headline, headlineEditorial, body,\n    image{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } }\n  },\n  whySection{\n    heading,\n    panels[]{\n      _key, icon, title, body, imageSide,\n      image{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } }\n    }\n  },\n  gallery{\n    heading, subheading, featureCaption,\n    feature{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } },\n    supporting[]{ _key, alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } }\n  },\n  values[]{ _key, icon, title, body },\n  visit{ heading, ctaLabel, locationLabel, hoursLabel, contactLabel },\n  breadcrumbLabel,\n  seo{ title, description, ogImage{ alt, asset->{ _id } } }\n}': HOME_PAGE_QUERY_RESULT;
+    '*[_id == "ordersPage"][0]{\n  hero{\n    headline, headlineAccent, body,\n    image{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } }\n  },\n  uberEatsSection{\n    eyebrow, heading, ctaLabel,\n    steps[]{ _key, title, body }\n  },\n  hoursHeading,\n  callAhead{ heading, body, ctaLabel },\n  freshness{\n    heading, subheading,\n    items[]{ _key, icon, title, body }\n  },\n  breadcrumbLabel,\n  seo{ title, description, ogImage{ alt, asset->{ _id } } }\n}': ORDERS_PAGE_QUERY_RESULT;
+    '*[_id == "menuPage"][0]{\n  heading,\n  intro,\n  featuredSectionLabel,\n  featured[]{\n    _key,\n    image{ alt, hotspot, crop, asset->{ _id, metadata{ lqip, dimensions } } },\n    item->{\n      _id, name, description, priceCents,\n      "slug": slug.current,\n      image{ alt, hotspot, crop, asset->{ _id } }\n    }\n  },\n  categories[]->{\n    _id,\n    title,\n    "slug": slug.current,\n    items[]->{\n      _id, name, description, priceCents,\n      "slug": slug.current,\n      image{ alt, hotspot, crop, asset->{ _id } },\n      "search": lower(name + " " + description)\n    }\n  },\n  searchLabel,\n  searchPlaceholder,\n  emptyState{ heading, body, clearLabel },\n  breadcrumbLabel,\n  seo{ title, description, ogImage{ alt, asset->{ _id } } }\n}': MENU_PAGE_QUERY_RESULT;
+  }
+}

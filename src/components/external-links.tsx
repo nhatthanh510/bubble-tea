@@ -1,6 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
-import { Scooter, Star } from "lucide-react";
-import { externalLinks } from "@/content/site";
+import { ExternalLink as ExternalLinkGlyph, Scooter, Star } from "lucide-react";
 
 /**
  * Google / Facebook / Uber Eats, shown in the Visit card and again in the
@@ -14,7 +13,17 @@ import { externalLinks } from "@/content/site";
  * Colour stays on the site palette. Uber Eats takes the filled Ink pill because
  * it is the one transactional link of the three; Google and Facebook stay
  * outlined so the ordering path reads first.
+ *
+ * The links come in as a prop rather than being imported: this renders inside
+ * the client-side MobileNav as well as in server trees, so it cannot fetch.
  */
+
+export type ExternalLinkItem = {
+  key: string | null;
+  label: string | null;
+  description?: string | null;
+  url: string | null;
+};
 
 /** lucide ships no brand marks, so the Facebook glyph is inlined. */
 function FacebookMark(props: SVGProps<SVGSVGElement>) {
@@ -31,17 +40,25 @@ const icons: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   ubereats: Scooter,
 };
 
-const pillStyles = {
+const pillStyles: Record<string, string> = {
   google: "border-hairline bg-card text-ink hover:bg-caramel-tint",
   facebook: "border-hairline bg-card text-ink hover:bg-caramel-tint",
   ubereats: "border-ink bg-ink text-canvas hover:bg-cocoa hover:border-cocoa",
-} as const;
+};
+
+/* The key used to be a compile-checked union. It arrives from the CMS now, so
+   an unrecognised value has to degrade to a plain link rather than crash on
+   `icons[key]` being undefined. The schema constrains the field to these three,
+   so this only fires for a value published before a key was retired. */
+const FALLBACK_PILL = "border-hairline bg-card text-ink hover:bg-caramel-tint";
 
 export function ExternalLinks({
+  links,
   className,
   variant = "stacked",
   exclude,
 }: {
+  links: readonly ExternalLinkItem[];
   className?: string;
   /** "stacked" is the labelled pill column; "icon" is the footer row. */
   variant?: "stacked" | "icon";
@@ -49,9 +66,9 @@ export function ExternalLinks({
   exclude?: readonly string[];
 }) {
   const isIcon = variant === "icon";
-  const links = exclude?.length
-    ? externalLinks.filter((link) => !exclude.includes(link.key))
-    : externalLinks;
+  const visible = exclude?.length
+    ? links.filter((link) => !exclude.includes(link.key ?? ""))
+    : links;
 
   return (
     <ul
@@ -62,22 +79,23 @@ export function ExternalLinks({
         .filter(Boolean)
         .join(" ")}
     >
-      {links.map((link) => {
-        const Icon = icons[link.key];
+      {visible.map((link) => {
+        const key = link.key ?? "";
+        const Icon = icons[key] ?? ExternalLinkGlyph;
         return (
-          <li key={link.key}>
+          <li key={key || link.url}>
             <a
-              href={link.href}
+              href={link.url ?? "#"}
               target="_blank"
               rel="noreferrer"
-              title={link.description}
-              aria-label={isIcon ? link.label : undefined}
+              title={link.description ?? undefined}
+              aria-label={isIcon ? (link.label ?? undefined) : undefined}
               className={
                 isIcon
                   ? "inline-flex size-11 items-center justify-center rounded-full bg-card text-ink transition-colors duration-200 hover:bg-caramel-tint"
                   : [
                       "inline-flex min-h-11 items-center gap-2.5 rounded-full border px-5 font-medium transition-colors duration-200",
-                      pillStyles[link.key],
+                      pillStyles[key] ?? FALLBACK_PILL,
                     ].join(" ")
               }
             >

@@ -1,97 +1,117 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Phone, ShoppingBag } from "lucide-react";
 import { AnchorButton } from "@/components/ui/button";
 import { IconMedallion } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
+import { SanityImage } from "@/components/sanity-image";
 import { SectionHeading } from "@/components/section-heading";
-import { contact, openingHours } from "@/content/site";
-import {
-  callAhead,
-  freshnessPromise,
-  ordersHero,
-  uberEatsSteps,
-} from "@/content/ordering";
-import { media } from "@/lib/media";
+import { formatHoursRow } from "@/lib/hours";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
+import { resolveFigure } from "@/sanity/lib/image";
+import { sanityFetch } from "@/sanity/lib/live";
+import { ORDERS_PAGE_QUERY } from "@/sanity/lib/queries";
+import { getSiteSettings, phoneHref } from "@/sanity/lib/settings";
 
-const title = "How to Order — Delivery & Pickup in Launceston";
-const description =
-  "Order Boba House on Uber Eats for delivery or pickup, or call 0481 816 454 during trading hours. Open Mon–Sat 10am–5pm, Sun 11am–4:30pm at 155 Charles Street.";
+/* Safety net under the syncTag invalidation the webhook drives. */
+export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/orders" },
-  openGraph: { title, description, url: "/orders", images: ["/og.jpg"] },
-  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
-};
+async function getPage() {
+  const { data } = await sanityFetch({ query: ORDERS_PAGE_QUERY });
+  if (!data) throw new Error("No ordersPage document found. Run `npm run seed`.");
+  return data;
+}
 
-export default function OrdersPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  // stega off: invisible characters in <head> wreck the markup they land in.
+  const { data } = await sanityFetch({ query: ORDERS_PAGE_QUERY, stega: false });
+  const title = data?.seo?.title ?? "How to Order";
+  const description = data?.seo?.description ?? "";
+
+  return {
+    title,
+    description,
+    alternates: { canonical: "/orders" },
+    openGraph: { title, description, url: "/orders" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function OrdersPage() {
+  const [page, settings] = await Promise.all([getPage(), getSiteSettings()]);
+
   return (
     <>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "How to Order", path: "/orders" },
+          { name: page.breadcrumbLabel ?? "How to Order", path: "/orders" },
         ])}
       />
-      <Hero />
-      <OrderRoutes />
-      <FreshnessPromise />
+      <Hero page={page} />
+      <OrderRoutes page={page} settings={settings} />
+      <FreshnessPromise page={page} />
     </>
   );
 }
 
-function Hero() {
+type Page = Awaited<ReturnType<typeof getPage>>;
+type Settings = Awaited<ReturnType<typeof getSiteSettings>>;
+
+function Hero({ page }: { page: Page }) {
+  const image = resolveFigure(page.hero?.image, { width: 1200, height: 900 });
+
   return (
     <section className="bg-canvas py-(--spacing-section)">
       <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
         <div>
           <Reveal>
             <h1 className="text-display font-bold text-ink">
-              {ordersHero.headline}{" "}
-              <span className="text-caramel">{ordersHero.headlineAccent}</span>
+              {page.hero?.headline}{" "}
+              <span className="text-caramel">{page.hero?.headlineAccent}</span>
             </h1>
           </Reveal>
           <Reveal index={1}>
             <p className="mt-6 max-w-[54ch] text-[1.0625rem] leading-[1.65] text-cocoa">
-              {ordersHero.body}
+              {page.hero?.body}
             </p>
           </Reveal>
         </div>
 
-        <Reveal index={2} className="lg:justify-self-end">
-          <Image
-            src={media.ordersCounter.src}
-            alt={media.ordersCounter.alt}
-            width={media.ordersCounter.width}
-            height={media.ordersCounter.height}
-            priority
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            className="aspect-[4/3] max-h-80 w-full rounded-card bg-band object-cover shadow-[var(--shadow-lift)]"
-          />
-        </Reveal>
+        {image ? (
+          <Reveal index={2} className="lg:justify-self-end">
+            <SanityImage
+              figure={image}
+              // This is the LCP image. `preload` replaces the deprecated
+              // `priority` prop, and only one image per viewport should have it.
+              preload
+              blur
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="aspect-[4/3] max-h-80 w-full rounded-card bg-band object-cover shadow-[var(--shadow-lift)]"
+            />
+          </Reveal>
+        ) : null}
       </div>
     </section>
   );
 }
 
-function OrderRoutes() {
+function OrderRoutes({ page, settings }: { page: Page; settings: Settings }) {
+  const hours = (settings.openingHours ?? []).map(formatHoursRow);
+
   return (
     <section aria-label="Ways to order" className="bg-band py-(--spacing-section)">
       <div className="container-page grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <Reveal className="rounded-card border border-hairline bg-card p-8 shadow-[var(--shadow-card)] sm:p-10">
           <p className="text-meta font-medium text-mocha uppercase">
-            {uberEatsSteps.eyebrow}
+            {page.uberEatsSection?.eyebrow}
           </p>
           <h2 className="mt-3 text-section font-semibold text-ink">
-            {uberEatsSteps.heading}
+            {page.uberEatsSection?.heading}
           </h2>
 
           <ol className="mt-8 flex flex-col gap-7">
-            {uberEatsSteps.steps.map((step, index) => (
-              <li key={step.title} className="flex gap-4">
+            {(page.uberEatsSection?.steps ?? []).map((step, index) => (
+              <li key={step._key} className="flex gap-4">
                 <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-caramel-tint font-mono text-[0.875rem] font-medium text-mocha">
                   {index + 1}
                 </span>
@@ -106,13 +126,13 @@ function OrderRoutes() {
           </ol>
 
           <AnchorButton
-            href={contact.uberEatsHref}
+            href={settings.contact?.uberEatsUrl ?? ""}
             target="_blank"
             rel="noreferrer"
             className="mt-9"
           >
             <ShoppingBag aria-hidden="true" className="size-4" strokeWidth={1.75} />
-            {uberEatsSteps.ctaLabel}
+            {page.uberEatsSection?.ctaLabel}
           </AnchorButton>
         </Reveal>
 
@@ -121,9 +141,11 @@ function OrderRoutes() {
             index={1}
             className="rounded-card border border-hairline bg-card p-8 shadow-[var(--shadow-card)]"
           >
-            <h2 className="text-card-title font-semibold text-ink">Store Hours</h2>
+            <h2 className="text-card-title font-semibold text-ink">
+              {page.hoursHeading}
+            </h2>
             <dl className="mt-5 flex flex-col gap-3">
-              {openingHours.map((entry) => (
+              {hours.map((entry) => (
                 <div
                   key={entry.days}
                   className="flex items-baseline justify-between gap-4 border-t border-hairline pt-3 first:border-t-0 first:pt-0"
@@ -142,16 +164,16 @@ function OrderRoutes() {
             className="rounded-card border border-hairline bg-card p-8 shadow-[var(--shadow-card)]"
           >
             <h2 className="text-card-title font-semibold text-ink">
-              {callAhead.heading}
+              {page.callAhead?.heading}
             </h2>
-            <p className="mt-3 leading-relaxed text-cocoa">{callAhead.body}</p>
+            <p className="mt-3 leading-relaxed text-cocoa">{page.callAhead?.body}</p>
             <AnchorButton
-              href={contact.phoneHref}
+              href={phoneHref(settings)}
               variant="mocha"
               className="mt-6 w-full"
             >
               <Phone aria-hidden="true" className="size-4" strokeWidth={1.75} />
-              {callAhead.ctaLabel}
+              {page.callAhead?.ctaLabel}
             </AnchorButton>
           </Reveal>
         </div>
@@ -163,7 +185,7 @@ function OrderRoutes() {
 /* DESIGN.md §8 #2 — Stitch drew this as three equal columns. Rendered as one
    divider row on unequal columns, matching the landing page's values row. The
    staggered top offsets this used to carry just read as broken alignment. */
-function FreshnessPromise() {
+function FreshnessPromise({ page }: { page: Page }) {
   return (
     <section
       aria-labelledby="freshness-heading"
@@ -172,14 +194,14 @@ function FreshnessPromise() {
       <div className="container-page">
         <SectionHeading
           id="freshness-heading"
-          title={freshnessPromise.heading}
-          subtitle={freshnessPromise.subheading}
+          title={page.freshness?.heading ?? ""}
+          subtitle={page.freshness?.subheading ?? undefined}
         />
 
         <div className="mt-12 grid gap-x-10 gap-y-10 border-t border-hairline pt-12 sm:grid-cols-2 lg:grid-cols-[1.15fr_1fr_1fr] lg:gap-x-16">
-          {freshnessPromise.items.map((entry, index) => (
+          {(page.freshness?.items ?? []).map((entry, index) => (
             <Reveal
-              key={entry.title}
+              key={entry._key}
               index={index}
               className={[
                 "flex gap-4",
