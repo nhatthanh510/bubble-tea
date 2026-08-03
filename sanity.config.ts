@@ -5,10 +5,12 @@
 
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import { presentationTool } from "sanity/presentation";
 import { visionTool } from "@sanity/vision";
 import { apiVersion, dataset, projectId, studioUrl } from "@/sanity/env";
 import { schemaTypes, SINGLETON_TYPES } from "@/sanity/schemaTypes";
 import { structure } from "@/sanity/structure";
+import { resolve } from "@/sanity/presentation/resolve";
 
 const singletons: readonly string[] = SINGLETON_TYPES;
 
@@ -19,7 +21,16 @@ export default defineConfig({
   projectId,
   dataset,
   schema: { types: schemaTypes },
-  plugins: [structureTool({ structure }), visionTool({ defaultApiVersion: apiVersion })],
+  plugins: [
+    structureTool({ structure }),
+    // No previewUrl.origin: the Studio is embedded, so it shares the site's
+    // origin and same-origin framing just works.
+    presentationTool({
+      resolve,
+      previewUrl: { previewMode: { enable: "/api/draft-mode/enable" } },
+    }),
+    visionTool({ defaultApiVersion: apiVersion }),
+  ],
   document: {
     // The structure hides singletons from the sidebar, but the global "create"
     // button reads this list — without the filter an editor can still make a

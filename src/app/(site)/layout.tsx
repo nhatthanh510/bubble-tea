@@ -7,9 +7,13 @@ import {
   Quicksand,
 } from "next/font/google";
 import "../globals.css";
+import { draftMode } from "next/headers";
+import { VisualEditing } from "next-sanity/visual-editing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { StickyOrderBar } from "@/components/sticky-order-bar";
+import { DisableDraftMode } from "@/components/disable-draft-mode";
+import { SanityLive } from "@/sanity/lib/live";
 import { getSiteSettings } from "@/sanity/lib/settings";
 import { urlFor } from "@/sanity/lib/image";
 import { siteUrl } from "@/lib/site-url";
@@ -111,11 +115,17 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Async because draftMode() is async in Next 16 — synchronous access was
+  // removed, not just deprecated. Reading it does not de-optimise the
+  // prerender: the page is built with isEnabled false, and the
+  // __prerender_bypass cookie forces the dynamic path only for editors.
+  const { isEnabled: isDraft } = await draftMode();
+
   return (
     // suppressHydrationWarning: the pre-paint script below sets data-js-reveal
     // on <html>, and extensions routinely stamp attributes on <body>. Both are
@@ -152,6 +162,20 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <StickyOrderBar />
+
+        {/* Deliberately gated to draft mode rather than rendered site-wide.
+            Sanity's own Next 16 advisory documents SanityLive causing roughly
+            4x (worst case 7-10x) request amplification through the
+            interaction between Next 16 prefetching and its revalidateTag
+            calls. Editors lose nothing: inside Presentation, draft mode is on,
+            so live updates and click-to-edit behave normally. */}
+        {isDraft ? (
+          <>
+            <SanityLive />
+            <VisualEditing />
+            <DisableDraftMode />
+          </>
+        ) : null}
       </body>
     </html>
   );
