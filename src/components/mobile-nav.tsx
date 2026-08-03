@@ -107,9 +107,11 @@ export function MobileNav() {
             </AnchorButton>
           </div>
 
+          {/* Uber Eats is excluded: the primary button above is the same
+              destination, and the drawer was showing it twice. */}
           <div className="mt-auto pt-10">
             <p className="text-meta font-medium text-cocoa uppercase">Find us</p>
-            <ExternalLinks className="mt-3" />
+            <ExternalLinks className="mt-3" exclude={["ubereats"]} />
           </div>
         </div>
       </dialog>

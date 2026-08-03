@@ -40,12 +40,18 @@ const pillStyles = {
 export function ExternalLinks({
   className,
   variant = "stacked",
+  exclude,
 }: {
   className?: string;
   /** "stacked" is the labelled pill column; "icon" is the footer row. */
   variant?: "stacked" | "icon";
+  /** Destinations to leave out, for places that already link to them. */
+  exclude?: readonly string[];
 }) {
   const isIcon = variant === "icon";
+  const links = exclude?.length
+    ? externalLinks.filter((link) => !exclude.includes(link.key))
+    : externalLinks;
 
   return (
     <ul
@@ -56,7 +62,7 @@ export function ExternalLinks({
         .filter(Boolean)
         .join(" ")}
     >
-      {externalLinks.map((link) => {
+      {links.map((link) => {
         const Icon = icons[link.key];
         return (
           <li key={link.key}>
