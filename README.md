@@ -9,13 +9,19 @@ deliberately diverges from the Stitch mockup, and why.
 ## Running it
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build
-npm run lint
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm build
+pnpm lint
 ```
 
-Next.js 16 (App Router) · React 19 · Tailwind v4 · TypeScript.
+Next.js 16 (App Router) · React 19 · Tailwind v4 · TypeScript · Sanity.
+
+**pnpm, not npm** — `packageManager` pins it. Node **22.12+** is required (`sanity@6` declares it);
+Node 20 fails at install, not at build, which is easy to misdiagnose. pnpm's isolated
+`node_modules` is deliberate: it does not hoist transitive dependencies, so a package must be
+declared to be importable. `pnpm.onlyBuiltDependencies` allowlists the three packages permitted to
+run install scripts, since pnpm 10 blocks them by default.
 
 ## Routes
 
@@ -48,7 +54,7 @@ between them is a full page load, so never link to `/studio` with `<Link>` — u
 All copy, the menu and every photograph live in Sanity. The Studio is embedded at **`/studio`**.
 
 ```bash
-npm run typegen    # after ANY query change — embedded Studios get no watch mode
+pnpm typegen    # after ANY query change — embedded Studios get no watch mode
 ```
 
 Environment (`.env.local`, gitignored):
@@ -57,21 +63,19 @@ Environment (`.env.local`, gitignored):
 |---|---|
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` / `_DATASET` / `_API_VERSION` | connection |
 | `SANITY_API_READ_TOKEN` | Viewer. Draft mode and Presentation only |
-| `SANITY_REVALIDATE_SECRET` | shared with the Sanity webhook |
 
 Document types: `siteSettings`, `homePage`, `menuPage`, `ordersPage` (singletons, fixed `_id`s)
 plus `menuCategory` and `menuItem`.
 
-**Rendering is static prerender + webhook revalidation**, not the Live Content API. `<SanityLive>`,
+**Rendering is static prerender with time-based ISR**, not the Live Content API. `<SanityLive>`,
 `<VisualEditing>` and the exit-draft badge render *only* in draft mode — Sanity's own Next 16
 advisory documents `SanityLive` causing ~4× (worst case 7–10×) request amplification when rendered
-site-wide. Editors lose nothing: Presentation turns draft mode on. Each page also carries
-`revalidate = 3600` as a safety net.
+site-wide. Editors lose nothing: Presentation turns draft mode on.
 
-Point a Sanity webhook at `POST /api/revalidate` with `SANITY_REVALIDATE_SECRET` as its secret; it
-revalidates `/`, `/menu` and `/orders`. It is path-based on purpose — with `cacheComponents` off,
-next-sanity tags queries with syncTags discovered at fetch time, which a GROQ webhook cannot
-reproduce, so `_type` tags would silently match nothing.
+There is **no revalidation webhook**. Each page carries `revalidate = 3600`, so a published edit
+goes live within the hour rather than on publish. Editors who need to see a change immediately can
+view it in Presentation, or you can redeploy. If instant propagation is ever wanted, the missing
+piece is a route handler calling `revalidatePath` behind a signed Sanity webhook.
 
 **Stega gotcha.** Visual Editing injects invisible characters into strings. Anything used as an
 identifier must be `stegaClean`'d — menu section ids become DOM ids, `href="#…"` fragments and
@@ -98,7 +102,7 @@ The only images still built locally are app-shell chrome, which belongs to the b
 than to content:
 
 ```bash
-npm run icons      # scripts/build-icons.mjs
+pnpm icons      # scripts/build-icons.mjs
 ```
 
 | Output | What |

@@ -17,6 +17,8 @@ import { sanityFetch } from "@/sanity/lib/live";
 import { MENU_PAGE_QUERY } from "@/sanity/lib/queries";
 import { getSiteSettings } from "@/sanity/lib/settings";
 
+/* The only thing that propagates published edits: there is no revalidation
+   webhook, so a change goes live within the hour rather than on publish. */
 export const revalidate = 3600;
 
 async function getPage() {
